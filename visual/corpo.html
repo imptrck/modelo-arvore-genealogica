@@ -1,0 +1,31 @@
+<header class="band azul"><div class="in">
+<div class="topo"><h1 id="titulo"></h1>
+<div class="quem"><span>Esta é a árvore de <b id="nomeEu"></b></span><button type="button" id="abreSou" aria-expanded="false" aria-controls="sou">Ver a minha árvore</button></div></div>
+<div id="sou" hidden><p><b>Quem é você?</b> Toque no seu nome e a árvore começa em você.</p><div class="escolhas" id="escolhas"></div>
+<p><b>Seu nome não está aqui?</b> Diga de quem você é parente. O que você escrever fica só neste aparelho.</p>
+<form id="livre"><label>Seu nome<input id="souNome" maxlength="60" autocomplete="off"></label><label>Eu sou<select id="souRel"><option value="irmao">irmão ou irmã de</option><option value="filho">filho ou filha de</option><option value="neto">neto ou neta de</option><option value="bisneto">bisneto ou bisneta de</option><option value="sobrinho">sobrinho ou sobrinha de</option></select></label><label>Esta pessoa<select id="souDe"></select></label><button>Ver a minha árvore</button></form><p id="aviso" role="status"></p></div>
+<nav aria-label="Seções"><a href="#arvore">Árvore</a><a href="#viagem">Mapa</a><a href="#mural">Papéis</a><a href="#todos">Todas as pessoas</a><a href="#familias">As famílias</a><a href="#falta">O que falta</a><a href="#diario">Diário</a></nav>
+</div></header>
+<section class="band" id="arvore"><div class="in mesa"><div>
+<div class="barra"><div class="trilha" id="trilha" role="group" aria-label="Caminho até aqui"></div><label class="busca"><input id="busca" list="nomes" placeholder="Procurar uma pessoa" aria-label="Procurar uma pessoa" autocomplete="off"><datalist id="nomes"></datalist></label></div>
+<div class="jan" id="jan" role="group" aria-label="Árvore da família"></div>
+<ul class="legenda" id="niveis" aria-label="Quanto dá para confiar"></ul>
+<div class="leque"><p><b>A árvore inteira em um desenho.</b> Cada faixa é uma geração. Azul é o lado do pai, vermelho é o lado da mãe. Toque em um pedaço para ir até ele.</p><svg id="leque" viewBox="-362 -362 724 366" role="img" aria-label="Leque com todas as gerações"></svg></div>
+</div><article class="fi" id="ficha" aria-live="polite"></article></div></section>
+<section class="band azul" id="viagem"><div class="in"><h2>O mapa da família</h2>
+<div class="quadroM" id="quadroM"><svg id="palco" role="group" aria-label="Mapa com as cidades e os caminhos da família"></svg>
+<div class="lado"><article id="conta" aria-live="polite"></article><button type="button" id="voltaT" hidden>Ver o mapa inteiro</button></div></div>
+<div class="tempo"><div class="toque"><button type="button" id="toca">Ver a viagem</button><button type="button" id="antes" aria-label="Passo anterior">←</button><button type="button" id="depois" aria-label="Próximo passo">→</button></div><div class="anos" id="anos" role="group" aria-label="Anos"></div><label class="segue"><span>Seguir</span><select id="segueF"></select></label></div>
+<div class="galeria" id="galeria" role="group" aria-label="As cidades"></div>
+<p class="obs">As cidades estão no lugar certo. O contorno, os desenhos e o caminho dos navios no mar são ilustração. Linha tracejada é caminho provável.</p></div></section>
+<section class="band" id="mural"><div class="in"><h2>O mural dos papéis</h2>
+<div class="muralT"><p>São os papéis de verdade, do mais antigo ao mais novo. Toque em um para ver de perto e saber o que ele diz.</p><label class="segue"><span>Ver</span><select id="muralF"></select></label></div>
+<div class="parede" id="parede"></div><button type="button" id="muralM"></button>
+<dialog id="lupa" aria-labelledby="lupaN"><div class="lupaI" id="lupaI" tabindex="0" role="group" aria-label="Imagem do papel"></div><div class="lupaT" id="lupaT"></div><button type="button" id="lupaX">Fechar</button></dialog></div></section>
+<section class="band" id="todos"><div class="in"><h2>Todas as pessoas</h2><div class="todos" id="lista"></div></div></section>
+<section class="band azul" id="familias"><div class="in"><h2>As famílias</h2>
+<div class="rio" role="img" id="rio"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="mapa"></svg><div id="rot"></div></div>
+<ol class="grade" id="fam"></ol></div></section>
+<section class="band" id="falta"><div class="in"><h2>O que falta descobrir</h2><ol class="grade" id="lf"></ol><button type="button" class="geral" hidden data-id="geral" data-nome="">Mandar documento ou foto</button></div></section>
+<section class="band diario" id="diario"><div class="in"><h2>Diário da pesquisa</h2><ol id="ld"></ol><details><summary>Ver o diário inteiro</summary><ol id="ld2"></ol></details></div></section>
+<footer class="band azul"><div class="in"><p>Atualizado em <span id="em"></span>. Os links do FamilySearch pedem um cadastro gratuito.</p><p>De quem está vivo, ou pode estar, aparecem só nome e parentesco. Endereços, telefones e causas de morte que aparecem nos papéis ficam de fora ou cobertos.</p></div></footer>

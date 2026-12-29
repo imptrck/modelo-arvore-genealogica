@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>De onde a nossa família veio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<style>
+/* Caprasimo e Figtree, licença SIL Open Font License 1.1 (openfontlicense.org) */
+@font-face{font-family:Caprasimo;src:url(fontes/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--azul:light-dark(#1a3db3,#122a80);--cereja:light-dark(#c9252d,#8c1a22);--amarelo:light-dark(#ffd03b,#e0ae1c);--papel:light-dark(#fff,#0c1540);--tinta:light-dark(#101c52,#f2f4ff);--agua:#8fd0ff;--noite:#101c52;--pai:light-dark(#1a3db3,#8fd0ff);--mae:light-dark(#c9252d,#ff9a9e);--leve:light-dark(#eef1fb,#17235c);--risca:light-dark(#c9d0ea,#33407c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,.fi h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,40px)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.band{padding:clamp(32px,4.5vw,64px) max(3vw,16px)}.in{max-width:1400px;margin:auto}
+.azul{background:var(--azul);color:#fff}
+button,select,input{font:600 16px/1.25 Figtree,system-ui,sans-serif;color:inherit;min-height:44px;border-radius:8px}
+button{background:none;border:2px solid currentColor;padding:8px 14px;cursor:pointer}button[hidden]{display:none}
+select,input{width:100%;background:var(--papel);color:var(--tinta);border:2px solid var(--risca);padding:8px 10px}
+header{padding-block:clamp(18px,2vw,28px)!important}
+.topo{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(27px,3.2vw,42px);}
+.quem{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.quem button{background:var(--amarelo);color:var(--noite);border-color:transparent}
+nav{scrollbar-width:none;display:flex;gap:2px 22px;overflow-x:auto;margin-top:8px}nav a{flex:none;padding:10px 0;font-weight:600;font-size:16px}
+#sou{border-top:2px solid #ffffff40;margin-top:14px;padding-top:16px}#sou[hidden]{display:none}
+#sou p{max-width:62ch}.escolhas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.escolhas [aria-pressed=true]{background:#fff;color:#1a3db3}
+#livre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;align-items:end;max-width:960px}#livre label{font-size:15px;font-weight:600;display:grid;gap:4px}#livre button{background:var(--amarelo);color:var(--noite);border-color:transparent}
+#aviso{margin-top:10px;font-weight:600}
+/* árvore */
+#arvore{padding-block:clamp(14px,1.6vw,24px)}
+.mesa{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,29vw,410px);gap:clamp(16px,2vw,32px);align-items:start}
+.barra{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-height:44px}
+.trilha{display:flex;flex-wrap:wrap;align-items:center;flex:1 1 300px;font-size:15px}.trilha button{border:0;padding:6px 8px;text-decoration:underline;text-underline-offset:3px;font-size:15px}.trilha button:last-child{text-decoration:none;font-weight:800}
+.busca{flex:0 1 250px}
+.jan{position:relative;margin-top:8px}
+.no{position:absolute;transform:translateX(-50%);display:block;min-height:0;margin:0;border:2px solid var(--l);background:var(--papel);color:var(--tinta);padding:5px 6px;font-size:14px;line-height:1.16;text-align:center;border-radius:9px;overflow:hidden}
+.no b{font-weight:700;display:block}.no small{display:block;font-size:13px;font-weight:500;line-height:1.2;margin-top:2px}
+.no.tem{display:grid;grid-template-columns:40px minmax(0,1fr);gap:7px;align-items:center;text-align:left;padding-left:5px}.no img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block}
+.no.alto{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:2px;padding:4px 2px}.no.alto img{width:34px;height:34px}
+.no:hover{background:var(--leve)}.no.on{background:var(--l);color:light-dark(#fff,#0c1540)}
+.no.eu{--l:var(--amarelo);background:var(--amarelo);color:var(--noite)}.no.vazio{border:2px dashed var(--risca);background:none;color:inherit;font-weight:500;font-size:13px;cursor:default;display:grid;place-content:center}
+.no:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;border-radius:9px;z-index:2}
+.sobe{position:absolute;transform:translateX(-50%);border:0;background:var(--leve);color:var(--l);font-size:14px;font-weight:700;min-height:32px;padding:2px 4px;border-radius:9px 9px 3px 3px;line-height:1.1;white-space:nowrap}.sobe:hover{background:var(--l);color:var(--papel)}
+.liga{position:absolute;border:0 solid var(--risca)}
+.liga em{position:absolute;font-style:normal;font-size:13px;line-height:1;font-weight:600;background:var(--papel);padding:2px 4px;transform:translate(-50%,-50%);top:50%;white-space:nowrap}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px}.legenda li{display:flex;align-items:center;gap:8px}.selo{flex:none;width:14px;height:14px;border-radius:50%;border:3px solid currentColor}.n3 .selo,.selo.n3{background:currentColor}.n4 .selo,.selo.n4{background:radial-gradient(currentColor 30%,transparent 34%)}.n2 .selo,.selo.n2{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.leque{margin-top:20px;border-top:2px solid var(--risca);padding-top:14px}.leque svg{display:block;width:100%;max-width:720px;margin:6px auto 0;overflow:visible}.leque path{cursor:pointer}.leque .s{stroke:var(--papel);stroke-width:1.2}.leque .v{fill:none;stroke:var(--risca);stroke-width:1;cursor:default}.leque .s.on{fill:var(--amarelo)!important;stroke:var(--tinta);stroke-width:2}.leque text{font:700 12px Figtree,system-ui,sans-serif;text-anchor:middle;fill:var(--noite);pointer-events:none}
+.leque p{font-size:15px}
+/* ficha */
+.fi{border:2px solid var(--l);border-radius:14px;overflow:hidden;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.fi .cab{background:var(--l);color:light-dark(#fff,#0c1540);padding:14px 16px;display:flex;gap:14px;align-items:center}.fi.eu .cab{color:var(--noite)}.fi .cab img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid currentColor}
+.fi h3{font-size:24px}.fi .cab p{font-size:15px;line-height:1.35;margin-top:4px}
+.corpo{padding:14px 16px 18px;overflow:auto;font-size:16px;line-height:1.45}
+.corpo dl{display:grid;grid-template-columns:78px minmax(0,1fr);gap:7px 12px}.corpo dt{font-weight:700}.corpo dd small,.corpo li small{font-size:14px;opacity:.85}
+.corpo h4{margin:16px 0 4px;font-size:16px;font-weight:800;border-top:1px solid var(--risca);padding-top:12px}.corpo dl+h4:first-child{border:0}
+.corpo li+li{margin-top:4px}.corpo figure{margin:0 0 14px}.corpo figure img{display:block;width:100%;max-height:300px;object-fit:contain;background:var(--leve);border-radius:8px}.corpo figcaption{font-size:14px;margin-top:4px}
+.elo{border:0;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px;font-size:inherit;text-align:left}.papeis{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}.papeis a{font-weight:600;padding:4px 0}
+.acoes{display:grid;gap:8px;margin-top:16px}
+/* mural */
+#mural{background:light-dark(#ffd03b,#3a2f0c);overflow:hidden}
+.muralT{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-top:10px}.muralT p{max-width:56ch}
+.parede{display:flex;flex-wrap:wrap;gap:34px 22px;margin:28px 0 30px}.parede i{flex:99 1 0}
+.papel{flex:calc(var(--z)*10) 1 calc(var(--z)*225px);max-width:calc(var(--z)*330px);border:0;border-radius:3px;padding:9px 9px 12px;background:#fff;color:#101c52;text-align:left;display:grid;grid-template-rows:auto auto 1fr;gap:3px;position:relative;rotate:var(--r);box-shadow:0 2px 3px #101c5230,0 12px 22px -10px #101c5270;transition:rotate .2s,translate .2s}
+.papel:hover,.papel:focus-visible{rotate:0deg;translate:0 -4px}.papel::before{content:"";position:absolute;top:-11px;left:calc(50% - 38px);width:76px;height:22px;background:#c9252d;opacity:.82;rotate:-2deg;z-index:1}.papel:nth-of-type(3n)::before{background:#1a3db3;rotate:3deg}.papel:nth-of-type(3n+1)::before{background:#8fd0ff}
+.rec{display:block;height:230px;overflow:hidden;background:#d9dce8}.rec img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.papel b{font:400 27px/1.1 Caprasimo,Georgia,serif;color:#c9252d;margin-top:6px}.leg{font-size:15px;line-height:1.3}
+#lupa{border:0;padding:0;width:min(1280px,96vw);height:min(880px,94dvh);max-width:none;max-height:none;border-radius:14px;background:var(--papel);color:var(--tinta);overflow:hidden}#lupa[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px)}#lupa::backdrop{background:#0a1030cc}
+.lupaI{background:#0a1030;overflow:auto;display:flex}.lupaI{--H:min(880px,94dvh)}.lupaI button{all:unset;cursor:zoom-in;margin:auto;display:block;width:min(100%,calc(var(--H)*var(--p)))}.lupaI button:focus-visible{outline:3px solid #ffd03b;outline-offset:-3px}.lupaI img{display:block;width:100%;height:auto}
+.lupaI.perto button{cursor:zoom-out;flex:none;width:max(1300px,170%)}
+.lupaT{overflow:auto;padding:22px 24px 90px;display:flex;flex-direction:column;gap:10px}.lupaT>*{flex:none}.lupaT h3{font:400 27px/1.12 Caprasimo,Georgia,serif;text-wrap:balance}.deOnde{font-size:15px}.passa{display:flex;gap:8px;margin-top:6px}.passa button{flex:1}.passa button:disabled{opacity:.35;cursor:default}
+#lupaX{position:absolute;right:16px;bottom:16px;background:var(--amarelo);color:var(--noite);border-color:transparent}
+@media(max-width:800px){#lupa{width:100vw;height:100dvh;border-radius:0}#lupa[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:46dvh minmax(0,1fr)}.lupaI{--H:46dvh}.lupaI.perto button{width:max(1000px,190%)}.parede{gap:28px 14px}.rec{height:170px}.papel{flex-basis:calc(var(--z)*140px);max-width:none;padding:7px 7px 10px}.leg{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.papel{transition:none}}
+/* mapa */
+#viagem{--terra:light-dark(#ffe7a3,#d8bd72);--terra2:light-dark(#ffd769,#c4a14c);overflow:hidden}
+.quadroM{position:relative;margin:18px calc((100% - 100vw)/2) 0}
+#palco{display:block;width:100%;height:clamp(460px,46vw,640px);touch-action:manipulation}
+#palco path{vector-effect:non-scaling-stroke}#palco .cid path,#palco #carro path,#palco #monte path{vector-effect:none}
+.chao{fill:var(--terra)}.raso{fill:none;stroke:#fff;stroke-opacity:.13;stroke-width:22px;stroke-linejoin:round}.raso.r2{stroke-width:46px;stroke-opacity:.08}
+.uf{fill:var(--terra2);stroke:#b98a25;stroke-width:1.2px;stroke-opacity:.7}.uf.mg,.uf.pr{fill:var(--terra)}
+.lago{fill:#5aa9ee}.corre{fill:none;stroke:#5aa9ee;stroke-width:2.6px;stroke-linejoin:round;stroke-linecap:round}
+#nomesM text{text-anchor:middle;font:500 17px Caprasimo,Georgia,serif;pointer-events:none}#nomesM g{transition:opacity .3s}.nt{fill:#8a6414;opacity:.75}.nm{fill:#fff;opacity:.55}
+.via,.casca{fill:none;stroke-linecap:round;stroke-linejoin:round}.casca{stroke:#fff;stroke-width:8px}.via{stroke:#c9252d;stroke-width:4px}
+[data-e=nao]{display:none}[data-e=foi].casca{stroke-width:0}[data-e=foi].via{stroke-width:2px;stroke:#101c52;stroke-opacity:.35}[data-e=todas].casca{stroke-width:5px}[data-e=todas].via{stroke-width:2.6px}.via.tr:not([style*=dasharray]){stroke-dasharray:3 8}
+#carro[hidden]{display:none}.cid{cursor:pointer}.cid:focus{outline:none}.cid:focus-visible .alfin{stroke:#101c52;stroke-width:4}.alfin{fill:#c9252d;stroke:#fff;stroke-width:2}.haste{stroke:#101c52;stroke-width:2.5}.somb{fill:#101c52;opacity:.28}.placa{fill:#101c52}
+.cid text{text-anchor:middle;font:700 13.5px Figtree,system-ui,sans-serif}.nc{fill:#fff}.np{fill:#101c52;paint-order:stroke;stroke:#fff3cf;stroke-width:4px;stroke-linejoin:round}
+.lado{position:absolute;top:18px;bottom:18px;width:clamp(300px,27vw,380px);right:calc((100vw - min(100vw - 2*max(3vw,16px),1400px))/2 + 8px);background:var(--papel);color:var(--tinta);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+#conta{padding:18px 20px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:8px;font-size:17px}#conta>*{flex:none}
+#conta h3{font:400 27px/1.1 Caprasimo,Georgia,serif;text-wrap:balance}#conta h4{font-size:15px;margin:8px 0 0}.anoG{font:400 clamp(38px,4vw,54px)/1 Caprasimo,Georgia,serif;color:var(--mae)}.famN{font-weight:600;font-size:15px;opacity:.85}
+.gente{display:flex;flex-wrap:wrap;gap:6px}.chama{border:0;background:var(--leve);font-size:15px;min-height:40px;padding:6px 12px;text-align:left}.chama:hover{background:var(--risca)}.postal{display:block;width:100%;height:190px;border-radius:10px}
+#voltaT{margin:0 20px 16px}
+.tempo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 20px;align-items:center;margin-top:16px}.toque{display:flex;gap:8px}#toca{background:var(--amarelo);color:var(--noite);border-color:transparent;min-width:136px}
+.anos{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#ffffff70 transparent;position:relative;padding:2px}.anos button{flex:none;border:0;padding:8px 12px;font-size:15px;background:#ffffff1c}.anos button[aria-pressed=true]{background:#fff;color:#1a3db3}
+.segue{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}.segue select{width:auto}
+.galeria{display:flex;gap:14px;overflow-x:auto;margin-top:26px;padding:4px 4px 12px;scrollbar-width:thin;scrollbar-color:#ffffff70 transparent}.galeria button{flex:none;width:150px;border:0;padding:0;text-align:left;display:grid;align-content:start}.galeria svg{width:150px;height:125px;border-radius:12px;border:4px solid #fff;display:block;background:#fff}.galeria [aria-pressed=true] svg{border-color:var(--amarelo)}.galeria b{margin-top:7px;font-size:16px}.galeria small{font-weight:500;font-size:14px}
+.obs{font-size:14px;margin-top:10px;max-width:80ch}
+@media(max-width:1000px){#palco{height:min(118vw,560px)}#viagem .in{display:flex;flex-direction:column}.quadroM{display:contents}#palco{order:1;width:100vw;margin:16px calc((100% - 100vw)/2) 0}.tempo{order:2}.lado{order:3;position:static;width:auto;margin-top:16px}.galeria{order:4}.obs{order:5}#conta{min-height:210px}.tempo{grid-template-columns:auto minmax(0,1fr)}.anos{grid-column:1/-1;grid-row:2}.segue{justify-self:end;width:100%;max-width:240px}.segue span{display:none}.segue select{width:100%;text-overflow:ellipsis}}
+@media(max-width:460px){#toca{min-width:0}.tempo{gap:12px 8px}.toque{gap:6px}.toque button{padding:8px 11px}}
+/* resto */
+.todos{columns:4 240px;column-gap:32px;margin-top:20px}.todos section{margin-bottom:22px}.todos h3{font-size:17px;break-after:avoid;border-bottom:2px solid currentColor;padding-bottom:4px;margin-bottom:4px}.todos h3 span{font-weight:500;font-size:14px}
+.todos button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;border:0;border-radius:4px;text-align:left;font-size:15px;min-height:36px;padding:4px 2px;break-inside:avoid;font-weight:600}.todos button span:last-child{font-weight:500;font-size:14px}.todos button:hover{background:var(--leve)}.todos .selo{width:10px;height:10px;border-width:2px;color:var(--l)}
+.rio{position:relative;height:clamp(330px,32vw,430px);margin:26px 0 34px}.rio svg{position:absolute;inset:0;width:100%;height:100%}.rio path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rio b,.rio i{position:absolute}.rio b{font-weight:700;line-height:1.2}.nasc{top:0;width:12.4%;transform:translateX(-50%);text-align:center;font-size:clamp(13px,1.5vw,18px)}.nasc small{display:block;font-weight:400;font-size:clamp(13px,1.1vw,15px)}
+.foz{font-size:clamp(16px,1.6vw,21px);transform:translate(22px,-50%)}.foz small{display:block;font-size:14px;font-weight:400}.rio i{width:18px;height:18px;border-radius:50%;background:#fff;border:5px solid var(--cereja);transform:translate(-50%,-50%)}
+.grade{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 44px}.grade h3,.diario h3{font-size:19px;line-height:1.25;margin-bottom:4px}
+.diario li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--risca)}.diario ol{margin-top:18px}.diario time{font-weight:700}summary{cursor:pointer;font-weight:700;padding:12px 0}
+footer{font-size:15px}footer p{max-width:70ch}footer p+p{margin-top:8px}.geral{margin-top:26px}
+@media(max-width:1000px){.mesa{grid-template-columns:minmax(0,1fr)}.mesa>div{display:contents}.barra{order:1}.jan{order:2;margin-top:-6px}.fi{order:3;position:static;max-height:none}.legenda{order:4;margin:0}.leque{order:5;margin:0}}
+@media(max-width:700px){.no{font-size:13px;padding:5px 3px;hyphens:none}.busca{flex:1 1 100%}.leque text{font-size:15px}}
+@media(max-width:900px){.rio{margin-top:140px}.nasc{width:31%;font-size:14px}.nasc:nth-child(3n+1){top:-116px}.nasc:nth-child(3n+2){top:-58px}.nasc:first-child{left:0!important;transform:none;text-align:left}.nasc:nth-child(8){left:auto!important;right:0;transform:none;text-align:right}.rio .foz:not(:last-child){font-size:15px;transform:translate(14px,-50%)}}
+@media(prefers-reduced-motion:no-preference){.novo{animation:abre .35s ease-out both}@keyframes abre{from{opacity:0;translate:0 14px}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="band azul"><div class="in">
+<div class="topo"><h1 id="titulo"></h1>
+<div class="quem"><span>Esta é a árvore de <b id="nomeEu"></b></span><button type="button" id="abreSou" aria-expanded="false" aria-controls="sou">Ver a minha árvore</button></div></div>
+<div id="sou" hidden><p><b>Quem é você?</b> Toque no seu nome e a árvore começa em você.</p><div class="escolhas" id="escolhas"></div>
+<p><b>Seu nome não está aqui?</b> Diga de quem você é parente. O que você escrever fica só neste aparelho.</p>
+<form id="livre"><label>Seu nome<input id="souNome" maxlength="60" autocomplete="off"></label><label>Eu sou<select id="souRel"><option value="irmao">irmão ou irmã de</option><option value="filho">filho ou filha de</option><option value="neto">neto ou neta de</option><option value="bisneto">bisneto ou bisneta de</option><option value="sobrinho">sobrinho ou sobrinha de</option></select></label><label>Esta pessoa<select id="souDe"></select></label><button>Ver a minha árvore</button></form><p id="aviso" role="status"></p></div>
+<nav aria-label="Seções"><a href="#arvore">Árvore</a><a href="#viagem">Mapa</a><a href="#mural">Papéis</a><a href="#todos">Todas as pessoas</a><a href="#familias">As famílias</a><a href="#falta">O que falta</a><a href="#diario">Diário</a></nav>
+</div></header>
+<section class="band" id="arvore"><div class="in mesa"><div>
+<div class="barra"><div class="trilha" id="trilha" role="group" aria-label="Caminho até aqui"></div><label class="busca"><input id="busca" list="nomes" placeholder="Procurar uma pessoa" aria-label="Procurar uma pessoa" autocomplete="off"><datalist id="nomes"></datalist></label></div>
+<div class="jan" id="jan" role="group" aria-label="Árvore da família"></div>
+<ul class="legenda" id="niveis" aria-label="Quanto dá para confiar"></ul>
+<div class="leque"><p><b>A árvore inteira em um desenho.</b> Cada faixa é uma geração. Azul é o lado do pai, vermelho é o lado da mãe. Toque em um pedaço para ir até ele.</p><svg id="leque" viewBox="-362 -362 724 366" role="img" aria-label="Leque com todas as gerações"></svg></div>
+</div><article class="fi" id="ficha" aria-live="polite"></article></div></section>
+<section class="band azul" id="viagem"><div class="in"><h2>O mapa da família</h2>
+<div class="quadroM" id="quadroM"><svg id="palco" role="group" aria-label="Mapa com as cidades e os caminhos da família"></svg>
+<div class="lado"><article id="conta" aria-live="polite"></article><button type="button" id="voltaT" hidden>Ver o mapa inteiro</button></div></div>
+<div class="tempo"><div class="toque"><button type="button" id="toca">Ver a viagem</button><button type="button" id="antes" aria-label="Passo anterior">←</button><button type="button" id="depois" aria-label="Próximo passo">→</button></div><div class="anos" id="anos" role="group" aria-label="Anos"></div><label class="segue"><span>Seguir</span><select id="segueF"></select></label></div>
+<div class="galeria" id="galeria" role="group" aria-label="As cidades"></div>
+<p class="obs">As cidades estão no lugar certo. O contorno, os desenhos e o caminho dos navios no mar são ilustração. Linha tracejada é caminho provável.</p></div></section>
+<section class="band" id="mural"><div class="in"><h2>O mural dos papéis</h2>
+<div class="muralT"><p>São os papéis de verdade, do mais antigo ao mais novo. Toque em um para ver de perto e saber o que ele diz.</p><label class="segue"><span>Ver</span><select id="muralF"></select></label></div>
+<div class="parede" id="parede"></div><button type="button" id="muralM"></button>
+<dialog id="lupa" aria-labelledby="lupaN"><div class="lupaI" id="lupaI" tabindex="0" role="group" aria-label="Imagem do papel"></div><div class="lupaT" id="lupaT"></div><button type="button" id="lupaX">Fechar</button></dialog></div></section>
+<section class="band" id="todos"><div class="in"><h2>Todas as pessoas</h2><div class="todos" id="lista"></div></div></section>
+<section class="band azul" id="familias"><div class="in"><h2>As famílias</h2>
+<div class="rio" role="img" id="rio"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="mapa"></svg><div id="rot"></div></div>
+<ol class="grade" id="fam"></ol></div></section>
+<section class="band" id="falta"><div class="in"><h2>O que falta descobrir</h2><ol class="grade" id="lf"></ol><button type="button" class="geral" hidden data-id="geral" data-nome="">Mandar documento ou foto</button></div></section>
+<section class="band diario" id="diario"><div class="in"><h2>Diário da pesquisa</h2><ol id="ld"></ol><details><summary>Ver o diário inteiro</summary><ol id="ld2"></ol></details></div></section>
+<footer class="band azul"><div class="in"><p>Atualizado em <span id="em"></span>. Os links do FamilySearch pedem um cadastro gratuito.</p><p>De quem está vivo, ou pode estar, aparecem só nome e parentesco. Endereços, telefones e causas de morte que aparecem nos papéis ficam de fora ou cobertos.</p></div></footer>
+<script>
+// AS PESSOAS. Família inventada: troque pela sua. O terceiro campo de cada pessoa é o id: sem acento, único, e nunca muda.
+// nivel (quanto dá para confiar no passo filho -> pais): 3 provado com papel, 4 a família confirma, 2 provável, 1 a confirmar.
+window.DADOS = {
+  titulo: 'De onde a nossa família veio',
+  atualizado: '1 de janeiro de 2027',
+  inicio: 'clara-ventura-prado',   // em quem a árvore começa
+  // Quem está vivo, ou pode estar: a página mostra só nome e parentesco. O montar.py trava se houver ficha com dados de alguém daqui.
+  vivos: 'clara-ventura-prado rafael-moretti-ventura helena-luz-prado lucia-moretti-ventura',
+  // Botões em "Ver a minha árvore". Os irmãos (campo irmaos, abaixo) entram sozinhos.
+  rapidos: 'clara-ventura-prado rafael-moretti-ventura helena-luz-prado lucia-moretti-ventura',
+  // Cada casal: de = id do filho, filho = primeiro nome dele, a = pai, b = mãe.
+  niveis: [
+    { nome: 'Clara', total: 1, casais: [{ a: ['Clara Ventura Prado', '', 'clara-ventura-prado'] }] },
+    { nome: 'Pais', total: 2, casais: [
+      { de: 'clara-ventura-prado', filho: 'Clara', a: ['Rafael Moretti Ventura', 'pai', 'rafael-moretti-ventura'], b: ['Helena Luz Prado', 'mãe', 'helena-luz-prado'], nivel: 4, prova: 'Informado pela família.',
+        irmaos: [{ p: ['Tomás Ventura Prado', 'irmão', 'tomas-ventura-prado'] }] }] },
+    { nome: 'Avós', total: 4, casais: [
+      { de: 'rafael-moretti-ventura', filho: 'Rafael', a: ['Otávio Rocha Ventura', 'avô', 'otavio-rocha-ventura'], b: ['Lúcia Moretti Ventura', 'avó', 'lucia-moretti-ventura'], nivel: 4, prova: 'Informado pela família.' },
+      { de: 'helena-luz-prado', filho: 'Helena', a: ['Benedito Alves Prado', 'avô', 'benedito-alves-prado'], b: ['Iracema Reis Luz', 'avó', 'iracema-reis-luz'], nivel: 3, prova: 'A certidão de casamento dos dois está com a família.' }] },
+    { nome: 'Bisavós', total: 8, casais: [
+      { de: 'otavio-rocha-ventura', filho: 'Otávio', a: ['Joaquim Ventura', 'bisavô', 'joaquim-ventura'], b: ['Emília Rocha', 'bisavó', 'emilia-rocha'], nivel: 3, prova: 'O registro de nascimento de Otávio, de 1931, traz os pais e os quatro avós.' },
+      { de: 'lucia-moretti-ventura', filho: 'Lúcia', a: ['Pietro Moretti', 'bisavô', 'pietro-moretti'], b: ['Rosa Bianchi', 'bisavó', 'rosa-bianchi'], nivel: 4, prova: 'Contado pela família.' },
+      { de: 'benedito-alves-prado', filho: 'Benedito', a: ['Sebastião Prado', 'bisavô', 'sebastiao-prado'], b: ['Conceição Alves', 'bisavó', 'conceicao-alves'], nivel: 3, prova: 'O casamento de Benedito, de 1955, cita os pais.' },
+      { de: 'iracema-reis-luz', filho: 'Iracema', a: ['Manoel Luz', 'bisavô', 'manoel-luz'], b: ['Josefa Reis', 'bisavó', 'josefa-reis'], nivel: 2, prova: 'Os nomes vêm do registro de óbito, informado por um vizinho.' }] },
+    { nome: 'Trisavós', total: 16, casais: [
+      { de: 'joaquim-ventura', filho: 'Joaquim', a: ['António Ventura', 'trisavô', 'antonio-ventura'], b: ['Maria da Graça', 'trisavó', 'maria-da-graca'], nivel: 3, prova: 'O batismo de Joaquim, de 1898, foi lido no livro da igreja.' },
+      { de: 'emilia-rocha', filho: 'Emília', a: ['Bento Rocha', 'trisavô', 'bento-rocha'], b: ['Ana Teles', 'trisavó', 'ana-teles'], nivel: 2, prova: 'Citados no registro de um neto.' },
+      { de: 'pietro-moretti', filho: 'Pietro', a: ['Carlo Moretti', 'trisavô', 'carlo-moretti'], b: ['Teresa Conti', 'trisavó', 'teresa-conti'], nivel: 3, prova: 'A lista do navio, de 1902, mostra a família junta.' },
+      { de: 'sebastiao-prado', filho: 'Sebastião', a: ['Inácio Prado', 'trisavô', 'inacio-prado'], b: ['Rita Fontes', 'trisavó', 'rita-fontes'], nivel: 1, prova: 'Só há uma pista: mesmo nome, mesma cidade e mesma época.' }] },
+    { nome: 'Tetravós', total: 32, casais: [
+      { de: 'antonio-ventura', filho: 'António', a: ['Domingos Ventura', 'tetravô', 'domingos-ventura'], b: ['Luísa Pires', 'tetravó', 'luisa-pires'], nivel: 3, prova: 'O casamento de António, de 1890, cita os pais.' },
+      { de: 'carlo-moretti', filho: 'Carlo', a: ['Matteo Moretti', 'tetravô', 'matteo-moretti'], b: ['Lucia Galli', 'tetravó', 'lucia-galli'], nivel: 2, prova: 'Citados na lista do navio.' }] },
+    { nome: 'Pentavós', total: 64, casais: [
+      { de: 'domingos-ventura', filho: 'Domingos', a: ['Francisco Ventura', 'pentavô', 'francisco-ventura'], b: ['Joana Vaz', 'pentavó', 'joana-vaz'], nivel: 3, prova: 'O batismo de Domingos, de 1838, cita os pais.' }] }
+  ],
+  familias: [
+    ['Ventura', 'Lavradores de Braga, em Portugal. É o lado em que os papéis vão mais longe: até 1838.'],
+    ['Moretti', 'De Lucca, na Itália. Vieram três gerações no mesmo navio, em 1902.'],
+    ['Prado', 'De Ouro Preto, em Minas. Desceram para Itu atrás de trabalho na fábrica de tecidos.'],
+    ['Luz e Reis', 'Da Bahia, entre Feira de Santana e Ilhéus. Chegaram a São Paulo nos anos 1950.']],
+  falta: [
+    ['Os pais de Rosa Bianchi', 'O casamento dela com Pietro deve dizer os nomes. Falta achar o livro.'],
+    ['De onde era Manoel Luz', 'O papel diz só Bahia. Alguém da família lembra da cidade?'],
+    ['Uma foto de Benedito', 'Ninguém achou ainda. Vale olhar as caixas das tias.']],
+  diario: [   // do mais novo para o mais velho
+    ['1 jan. 2027', 'Mapa no ar', 'As cidades e as viagens da família agora aparecem ano a ano.'],
+    ['28 dez. 2026', 'Achamos o navio', 'Carlo, Teresa e o pequeno Pietro chegaram a Santos em 1902.'],
+    ['20 dez. 2026', 'Mais uma geração em Braga', 'O batismo de Domingos trouxe Francisco e Joana.'],
+    ['15 dez. 2026', 'O casamento de Benedito e Iracema', 'A certidão estava guardada com a família.'],
+    ['10 dez. 2026', 'O nascimento de Otávio', 'O registro trouxe os quatro avós de uma vez.'],
+    ['1 dez. 2026', 'Começo da pesquisa', 'Juntamos os nomes que a família lembrava.']],
+  // O desenho dos rios. nascentes: sempre 8, [lugar, família, em qual encontro deságua (0 a 3), provável?]. encontros: sempre 4 cidades. foz: onde tudo se junta.
+  rios: {
+    nascentes: [['Braga', 'Ventura', 0], ['Porto', 'Rocha', 0], ['Lucca', 'Moretti', 1], ['Livorno', 'Bianchi', 1, 1], ['Ouro Preto', 'Prado', 2], ['Diamantina', 'Alves', 2], ['Feira de Santana', 'Luz', 3, 1], ['Ilhéus', 'Reis', 3]],
+    encontros: ['Campinas', 'Piracicaba', 'Itu', 'Ilhéus'], foz: 'São Paulo' }
+};
+// AS FICHAS, só de quem já morreu. n nasceu, c casou, m morreu: [data, lugar, observação]. t trabalho, v viagem, k curiosidades, f filhos [nome, nota], ft nota sobre os filhos,
+// p papéis [{t: texto, link}], fs código da ficha no FamilySearch, s nome curto, foto nome do arquivo grande em fotos/ (sem .webp), leg legenda.
+// Retrato redondo: fotos/<id da pessoa>.webp, quadrado. Aparece sozinho.
+window.FICHAS = {
+'clara-ventura-prado': { s: 'Clara Prado' }, 'rafael-moretti-ventura': { s: 'Rafael Ventura' }, 'helena-luz-prado': { s: 'Helena Prado' }, 'lucia-moretti-ventura': { s: 'Lúcia Ventura' },
+'otavio-rocha-ventura': { n: ['3 de maio de 1931', 'Campinas, SP'], c: ['1956', 'São Paulo, SP'], m: ['1998', 'São Paulo, SP'], t: 'Marceneiro', k: ['Fez a mesa em que a família almoça até hoje.'], f: [['Rafael', '']] },
+'benedito-alves-prado': { n: ['1928', 'Itu, SP'], c: ['12 de fevereiro de 1955', 'São Paulo, SP'], m: ['1990', 'São Paulo, SP'], t: 'Ferroviário', f: [['Helena', '']] },
+'iracema-reis-luz': { n: ['1935', 'Ilhéus, BA'], c: ['12 de fevereiro de 1955', 'São Paulo, SP'], m: ['2010', 'São Paulo, SP'], t: 'Costureira', v: 'Veio da Bahia aos 18 anos, com uma irmã.', k: ['Guardava as receitas em um caderno de capa verde.'], f: [['Helena', '']] },
+'joaquim-ventura': { n: ['8 de março de 1898', 'Braga, Portugal'], c: ['1925', 'Campinas, SP'], m: ['1967', 'Campinas, SP'], t: 'Lavrador e depois padeiro', v: 'Embarcou no Porto em 1912, com os pais, e desceu em Santos.', k: ['Assinava o nome com um V bem grande.', 'Na família era o vô Quim.'], f: [['Otávio', '1931 a 1998']], ft: 'Teve outros filhos. Falta achar os nomes.', foto: 'retrato-joaquim', leg: 'Joaquim, por volta de 1925 (ilustração de exemplo)' },
+'emilia-rocha': { n: ['cerca de 1903', 'Porto, Portugal'], c: ['1925', 'Campinas, SP'], m: ['1980', 'Campinas, SP'], f: [['Otávio', '1931 a 1998']] },
+'pietro-moretti': { n: ['1896', 'Lucca, Itália'], m: ['1971', 'Piracicaba, SP'], t: 'Colono de café', v: 'Chegou criança, em 1902.', f: [['Lúcia', '']] },
+'rosa-bianchi': { n: ['cerca de 1905', 'Livorno, Itália', 'contado pela família'], m: ['1979', 'Piracicaba, SP'] },
+'sebastiao-prado': { n: ['1899', 'Ouro Preto, MG'], m: ['1960', 'Itu, SP'], t: 'Tecelão' },
+'conceicao-alves': { n: ['1904', 'Diamantina, MG'], m: ['1988', 'Itu, SP'] },
+'manoel-luz': { m: ['1969', 'Ilhéus, BA'], t: 'Pescador' }, 'josefa-reis': { n: ['cerca de 1910', 'Ilhéus, BA'], m: ['1975', 'Ilhéus, BA'] },
+'antonio-ventura': { n: ['1866', 'Braga, Portugal'], c: ['1890', 'Braga, Portugal'], m: ['1931', 'Campinas, SP'], v: 'Veio em 1912 com a mulher e os filhos.', f: [['Joaquim', '1898 a 1967']] },
+'maria-da-graca': { c: ['1890', 'Braga, Portugal'], f: [['Joaquim', '1898 a 1967']] },
+'carlo-moretti': { n: ['cerca de 1868', 'Lucca, Itália'], v: 'Aparece na lista do navio de 1902 com 34 anos.', f: [['Pietro', '1896 a 1971']] }, 'teresa-conti': { n: ['cerca de 1872', 'Lucca, Itália'] },
+'domingos-ventura': { n: ['14 de julho de 1838', 'Braga, Portugal'], k: ['O padrinho era o moleiro da vila.'] },
+'matteo-moretti': { k: ['Atravessou o mar já com mais de 60 anos.'] }
+};
+// O MAPA. Troque cidades, passos e regiões pelos da sua família.
+window.MAPA = {
+  // id: [nome, longitude, latitude, palavra para procurar nas fichas (ou null), região, texto, desenho]. A lista de desenhos está no README.md.
+  cidades: {
+    braga: ['Braga', -8.43, 41.55, /Braga/, 'Portugal', 'A terra dos Ventura, lavradores.', 'serra'],
+    porto: ['Porto', -8.61, 41.15, /Porto,/, 'Portugal', 'De onde os Ventura embarcaram.', 'moliceiro'],
+    lucca: ['Lucca', 10.50, 43.84, /Lucca/, 'Itália', 'A terra dos Moretti, ao pé dos montes.', 'montanha'],
+    livorno: ['Livorno', 10.31, 43.55, /Livorno/, 'Itália', 'O porto dos Moretti. Talvez Rosa Bianchi seja daqui.', 'porto'],
+    santos: ['Santos', -46.33, -23.96, null, 'São Paulo', 'Onde os navios chegavam.', 'baia'],
+    saopaulo: ['São Paulo', -46.63, -23.55, /São Paulo, SP/, 'capital', 'Onde todos os lados da família se encontraram.', 'metropole'],
+    campinas: ['Campinas', -47.06, -22.91, /Campinas/, 'São Paulo', 'Onde os Ventura abriram a padaria.', 'estacao'],
+    piracicaba: ['Piracicaba', -47.65, -22.73, /Piracicaba/, 'São Paulo', 'Os Moretti trabalharam no café.', 'fazenda'],
+    itu: ['Itu', -47.30, -23.26, /Itu,/, 'São Paulo', 'Onde os Prado trabalharam na fábrica de tecidos.', 'matriz'],
+    ouropreto: ['Ouro Preto', -43.50, -20.39, /Ouro Preto/, 'Minas Gerais', 'A terra dos Prado.', 'igrejaazul'],
+    diamantina: ['Diamantina', -43.60, -18.24, /Diamantina/, 'Minas Gerais', 'De onde vinha Conceição Alves.', 'chapada'],
+    feira: ['Feira de Santana', -38.97, -12.26, null, 'Bahia, provável', 'Talvez a terra de Manoel Luz.', 'sertao'],
+    ilheus: ['Ilhéus', -39.05, -14.79, /Ilhéus/, 'Bahia', 'Onde Iracema nasceu, na beira do mar.', 'barcoavela'] },
+  familias: ['Ventura e Rocha', 'Moretti e Bianchi', 'Prado e Alves', 'Luz e Reis'],   // os números f daqui e dos papéis contam a partir de 0
+  // a = ano, f = família, c = cidades acesas, v = viagens [caminho, 1 se for provável], t = título, x = texto, q = pessoas (ids).
+  // Travessia do mar: ponha entre as cidades MP (saindo de Portugal) ou MI (saindo da Itália). MA desce a costa, do Nordeste até Santos.
+  passos: [
+    { a: '1838', f: 0, c: 'braga', t: 'Nasce Domingos Ventura', x: 'Em 14 de julho, em Braga. O batismo traz os pais, Francisco e Joana.', q: 'domingos-ventura francisco-ventura joana-vaz' },
+    { a: '1890', f: 0, c: 'braga', t: 'António e Maria se casam', x: 'Na mesma igreja em que ele foi batizado.', q: 'antonio-ventura maria-da-graca' },
+    { a: '1902', f: 1, c: 'lucca livorno santos', v: [['lucca livorno MI santos']], t: 'Três gerações no mesmo navio', x: 'Matteo, Carlo, Teresa e o pequeno Pietro atravessam o mar.', q: 'matteo-moretti carlo-moretti teresa-conti pietro-moretti' },
+    { a: '1902', f: 1, c: 'santos piracicaba', v: [['santos piracicaba']], t: 'Para o café', x: 'De Santos, os Moretti seguem para uma fazenda em Piracicaba.', q: 'carlo-moretti teresa-conti pietro-moretti' },
+    { a: '1912', f: 0, c: 'braga porto santos', v: [['braga porto MP santos']], t: 'Os Ventura cruzam o mar', x: 'Joaquim tem 14 anos.', q: 'antonio-ventura maria-da-graca joaquim-ventura' },
+    { a: '1912', f: 0, c: 'santos campinas', v: [['santos campinas']], t: 'A padaria em Campinas', x: 'Primeiro a lavoura, depois o pão.', q: 'antonio-ventura joaquim-ventura' },
+    { a: 'até 1925', f: 2, c: 'ouropreto diamantina itu', v: [['ouropreto itu'], ['diamantina itu']], t: 'De Minas para Itu', x: 'Sebastião e Conceição vão trabalhar na fábrica de tecidos.', q: 'sebastiao-prado conceicao-alves' },
+    { a: '1935', f: 3, c: 'feira ilheus', v: [['feira ilheus', 1]], t: 'Nasce Iracema', x: 'Em Ilhéus. O pai, Manoel, talvez tenha vindo de Feira de Santana.', q: 'iracema-reis-luz manoel-luz josefa-reis' },
+    { a: 'c. 1953', f: 3, c: 'ilheus saopaulo', v: [['ilheus saopaulo']], t: 'Da Bahia para São Paulo', x: 'Iracema chega aos 18 anos, com uma irmã.', q: 'iracema-reis-luz' },
+    { a: '1955', f: 2, c: 'itu saopaulo', v: [['itu saopaulo']], t: 'Minas encontra a Bahia', x: 'Benedito e Iracema se casam em São Paulo, em 12 de fevereiro.', q: 'benedito-alves-prado iracema-reis-luz' },
+    { a: '1956', f: 0, c: 'campinas saopaulo', v: [['campinas saopaulo']], t: 'Otávio na capital', x: 'Ele abre a marcenaria em São Paulo.', q: 'otavio-rocha-ventura' }],
+  tudo: 'braga lucca ouropreto ilheus saopaulo',   // as cidades que abrem o mapa: umas cinco, bem espalhadas
+  semNada: 'saopaulo',
+  regioes: [['eu', 'Portugal e Itália', 'braga porto lucca livorno'], ['mgba', 'Minas e Bahia', 'ouropreto diamantina feira ilheus'], ['sp', 'São Paulo', 'saopaulo santos campinas piracicaba itu']],
+  abertura: ['De três países até São Paulo', 'Uma parte da família saiu de Portugal. Outra, da Itália. Outra desceu de Minas e da Bahia.']
+};
+// O MURAL. f = arquivo em fotos/ (sem .webp), a = ano, w e h = tamanho da imagem, g = família (número da lista em mapa-da-familia.js), t = tipo, n = título, l = lugar, x = o que diz, q = pessoas, o = de onde veio, link = original.
+window.PAPEIS = [
+{f:'papel-1838',a:'1838',w:1100,h:700,g:0,t:'Batismo',n:'Domingos Ventura',l:'Braga, Portugal',x:'Domingos nasceu em 14 de julho de 1838, filho de Francisco Ventura e Joana Vaz.',q:'domingos-ventura francisco-ventura joana-vaz',o:'Imagem inventada, só de exemplo',link:''},
+{f:'papel-1890',a:'1890',w:760,h:1000,g:0,t:'Casamento',n:'António e Maria da Graça',l:'Braga, Portugal',x:'O livro cita os pais do noivo, Domingos Ventura e Luísa Pires.',q:'antonio-ventura maria-da-graca domingos-ventura luisa-pires',o:'Imagem inventada, só de exemplo',link:''},
+{f:'papel-1902',a:'1902',w:1200,h:640,g:1,t:'Lista de navio',n:'Família Moretti',l:'Santos, SP',x:'Matteo, Carlo, Teresa e Pietro, de 6 anos, aparecem juntos.',q:'matteo-moretti carlo-moretti teresa-conti pietro-moretti',o:'Imagem inventada, só de exemplo',link:''},
+{f:'papel-1931',a:'1931',w:820,h:1000,g:0,t:'Nascimento',n:'Otávio Rocha Ventura',l:'Campinas, SP',x:'O registro traz os pais e os quatro avós de uma vez.',q:'otavio-rocha-ventura joaquim-ventura emilia-rocha',o:'Imagem inventada, só de exemplo',link:''},
+{f:'papel-1955',a:'1955',w:1000,h:740,g:2,t:'Casamento',n:'Benedito e Iracema',l:'São Paulo, SP',x:'Em 12 de fevereiro de 1955. Ele de Itu, ela de Ilhéus.',q:'benedito-alves-prado iracema-reis-luz',o:'Imagem inventada, só de exemplo',link:''}
+];
+</script>
+<script>{
+const D=window.DADOS,F=window.FICHAS,$=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const N={3:['Provado','um papel da época mostra'],4:['A família confirma','falta juntar o papel'],2:['Provável','um papel diz, mas de segunda mão'],1:['A confirmar','é só uma pista, pode mudar']};
+const VIVOS=D.vivos.split(' ');
+const ROSTO=["benedito-alves-prado", "emilia-rocha", "iracema-reis-luz", "joaquim-ventura", "otavio-rocha-ventura", "pietro-moretti", "teresa-conti"];const foto=(n,t,w)=>w?(ROSTO.includes(n)?`<img src="fotos/${e(n)}.webp" width="${w}" height="${w}" alt="">`:''):`<figure><img src="fotos/${e(n)}.webp" alt="${e(t)}"><figcaption>${e(t)}</figcaption></figure>`;
+// Quem é filho de quem. casais: id do filho -> casal dos pais. gente: id -> pessoa.
+const casais={},gente={},irm={};
+D.niveis.forEach((r,i)=>r.casais.forEach(c=>{if(c.de)casais[c.de]=c;[c.a,c.b].forEach((q,j)=>{if(q)gente[q[2]]={id:q[2],nome:q[0],info:q[1],c,i,mulher:!!j}});(c.irmaos||[]).forEach(s=>irm[s.p[2]]={nome:s.p[0],de:c.de})}));
+const f=id=>F[id]||{},ano=x=>{const m=String(x?.[0]||'').match(/\d{4}/g);return m?(/cerca|entre|antes/.test(x[0])?'c. ':'')+m[0]:''};
+const PART=/^(d[aeo]s?|del|dal|di|von|van)$/i,curto=id=>{if(!id||!gente[id])return'';if(f(id).s)return f(id).s;const w=gente[id].nome.replace(/\(.*?\) ?|,.*$/g,'').trim().split(/\s+/);if(w.length<3)return w.join(' ');let k=w.length-1;while(k>1&&PART.test(w[k-1]))k--;return[w[0],...w.slice(k)].join(' ')};
+const anos=id=>{if(VIVOS.includes(id))return'';const a=ano(f(id).n),b=f(id).m||[],m=/^antes/.test(b[0]||'')?'':ano(b);return a&&m?`${a}–${m}`:a?`${a}–?`:m?`até ${/^entre/.test(b[0])?b[0].match(/\d{4}/g).pop():m.replace('c. ','')}`:''};
+const TT=['',['pai','mãe'],['avô','avó'],['bisavô','bisavó'],['trisavô','trisavó'],['tetravô','tetravó'],['pentavô','pentavó'],['hexavô','hexavó'],['heptavô','heptavó'],['octavô','octavó'],['nonavô','nonavó'],['decavô','decavó']];
+// Quem está olhando. base: id da pessoa, ou pessoas de ligação que só existem nesta tela ("@1", "@2").
+let eu,pos,raiz,foco,extra;
+const pais=id=>extra[id]!==undefined?extra[id]:casais[id]?[casais[id].a?.[2],casais[id].b?.[2]]:null;
+const nomeDe=id=>id==='@0'?eu.nome:id[0]==='@'?'Seu pai ou sua mãe':gente[id].nome,cur=id=>id==='@0'?(eu.nome.length<25?eu.nome:eu.nome.split(' ').slice(0,2).join(' ')):id[0]==='@'?(id==='@1'&&extra['@2']?'Seu pai ou sua mãe':'Quem liga vocês'):curto(id);
+const mapear=()=>{pos=new Map();const anda=(id,g,lado,filho,s,x)=>{pos.set(id,{g,lado,filho,s,x});(pais(id)||[]).forEach((p,j)=>{if(p)anda(p,g+1,g?lado:j?'mae':'pai',id,j,x*2+j)})};anda(eu.id,0,'eu',null,0,0)};
+const montar=(q)=>{ // q: {id} para quem está na árvore, ou {nome, rel, de}
+  extra={};
+  if(q.id&&gente[q.id])eu={id:q.id,nome:gente[q.id].nome,q};
+  else{const n=q.nome||'Você',d=q.de;let alvo;eu={id:'@0',nome:n,q};
+    const casal=x=>{const c=gente[x].c;return[c.a?.[2],c.b?.[2]]},acima=x=>casais[x]?[casais[x].a?.[2],casais[x].b?.[2]]:null;
+    if(q.rel==='irmao')alvo=acima(d);else if(q.rel==='sobrinho'){alvo=acima(d)&&['@1',null];extra['@1']=acima(d)}else if(q.rel==='filho')alvo=casal(d);else if(q.rel==='neto'){alvo=['@1',null];extra['@1']=casal(d)}else{alvo=['@1',null];extra['@1']=['@2',null];extra['@2']=casal(d)}
+    if(!alvo)return false;extra['@0']=alvo}
+  mapear();raiz=eu.id;foco=eu.id;return true};
+const conta=id=>{let n=0;const v=x=>(pais(x)||[]).forEach(p=>{if(p){n++;v(p)}});v(id);return n};
+const cam=id=>{const v=[];for(let x=id;x;x=pos.get(x)?.filho)v.push(x);return v.reverse()};
+const cor=l=>l==='eu'?'var(--amarelo)':`var(--${l})`;
+// Janela: quatro gerações por vez na tela larga, três no celular.
+let larg=0;const jan=$('jan');
+const desenha=()=>{
+  larg=jan.clientWidth;const G=larg>680?4:3,alto=larg/2**(G-1)<158,alt=68,altT=alto?100:68,vao=34,fim=(id,g)=>g===0?!!pais(id)?.some(Boolean):(pais(id)||[]).some(p=>p&&fim(p,g-1)),topo=fim(raiz,G-1)?36:4,b0=pos.get(raiz).g;let h='',acha=[];
+  const y=g=>g===G-1?topo:topo+altT+vao+(G-2-g)*(alt+vao),H=g=>g===G-1?altT:alt;
+  const poe=(id,g,x,filho)=>{const cx=(x+.5)/2**g*100,w=Math.min(larg/2**g-8,g===G-1?230:240);acha.push(id);
+    if(!id){h+=`<div class="no vazio" style="left:${cx}%;top:${y(g)}px;width:${w}px;height:${H(g)}px">a descobrir</div>`;return}
+    const p=pos.get(id),l=cor(p.lado),im=id[0]==='@'?'':foto(id,curto(id),40);
+    h+=`<button type="button" class="no novo${im?(w<150?' tem alto':' tem'):''}${p.g?'':' eu'}${id===foco?' on':''}" data-p="${e(id)}" aria-pressed="${id===foco}" style="left:${cx}%;top:${y(g)}px;width:${w}px;height:${H(g)}px;--l:${l}">${im}<span><b>${e(larg>680&&g<3?nomeDe(id).replace(/ \(.*?\)/,''):cur(id))}</b><small>${e(id[0]==='@'?(p.g?'':'você'):anos(id)||(p.g?(TT[p.g]||[])[p.s]:''))}</small></span></button>`;
+    const pp=pais(id);if(g===G-1){const n=conta(id);if(n)h+=`<button type="button" class="sobe" data-s="${e(id)}" style="left:${cx}%;top:${y(g)-32}px;width:${w}px;--l:${l}" aria-label="Subir por ${e(curto(id)||'esta linha')}, mais ${n} pessoas">↑ mais ${n}</button>`;return}
+    if(!pp)return;
+    const x1=(x*2+.5)/2**(g+1)*100,x2=(x*2+1.5)/2**(g+1)*100,nv=casais[id]?.nivel||4,est={3:'solid',4:'solid',2:'dashed',1:'dotted'}[nv],yy=y(g+1)+H(g+1),m=vao/2,lp=p.g?l:'var(--pai)',lm=p.g?l:'var(--mae)';
+    h+=`<div class="liga" style="left:${x1}%;width:${(x2-x1)/2}%;top:${yy}px;height:${m}px;border:0;border-left:3px ${est} ${lp};border-bottom:3px ${est} ${lp}"></div><div class="liga" style="left:${(x1+x2)/2}%;width:${(x2-x1)/2}%;top:${yy}px;height:${m}px;border:0;border-right:3px ${est} ${lm};border-bottom:3px ${est} ${lm}"></div><div class="liga" style="left:calc(${cx}% - 1.5px);width:3px;top:${yy+m}px;height:${m}px;border:0;border-left:3px ${est} ${p.g?l:'var(--tinta)'}"></div>`;
+    if((x2-x1)/100*larg>76)h+=`<div class="liga" style="left:${x1}%;width:${x2-x1}%;top:${yy+m}px;height:0;border:0"><em style="left:25%;color:${lp}">pai</em><em style="left:75%;color:${lm}">mãe</em></div>`;
+    pp.forEach((q,j)=>poe(q,g+1,x*2+j))};
+  poe(raiz,0,0);jan.style.height=y(0)+alt+4+'px';
+  jan.innerHTML=h;
+  $('trilha').innerHTML=raiz===eu.id?'<span>Toque em uma pessoa para ver a ficha. Toque em “mais” para subir.</span>':cam(raiz).map(i=>`<button type="button" data-s="${e(i)}">${e(cur(i).split(/,? /)[0])}</button>`).join('<span aria-hidden="true">›</span>');
+};
+// Leque: todas as gerações em meia volta.
+const leque=()=>{const max=Math.max(4,...[...pos.values()].map(p=>p.g)),r0=46,passo=(360-r0)/max,P=(r,a)=>[(-r*Math.cos(a)).toFixed(1),(-r*Math.sin(a)).toFixed(1)].join(' ');let s='';
+  for(let g=1;g<=max;g++){const r=r0+passo*g;s+=`<path class="v" d="M${-r} 0A${r} ${r} 0 0 1 ${r} 0"/>`}
+  pos.forEach((p,id)=>{if(!p.g)return;const a0=Math.PI*p.x/2**p.g,a1=Math.PI*(p.x+1)/2**p.g,r=r0+passo*(p.g-1),R=r+passo,nv=casais[p.filho]?.nivel||4;s+=`<path class="s${id===foco?' on':''}" data-p="${e(id)}" d="M${P(r,a0)}L${P(R,a0)}A${R} ${R} 0 0 1 ${P(R,a1)}L${P(r,a1)}A${r} ${r} 0 0 0 ${P(r,a0)}Z" style="fill:${cor(p.lado)};fill-opacity:${{3:1,4:.82,2:.55,1:.32}[nv]}${p.g>6?';stroke-width:.3':''}"><title>${e(id[0]==='@'?cur(id):nomeDe(id))}</title></path>`});
+  s+=`<path class="s" data-p="${e(eu.id)}" d="M${-r0} 0A${r0} ${r0} 0 0 1 ${r0} 0Z" style="fill:var(--amarelo)"/><text y="-14">${e(cur(eu.id).split(/,? /)[0].slice(0,11))}</text>`;$('leque').innerHTML=s};
+const paren=id=>{const p=pos.get(id),anon=eu.id==='@0',G1=s=>s[0].toUpperCase()+s.slice(1);if(!p.g)return anon?'Você, no começo da árvore':'O começo desta árvore';
+  if(id[0]==='@')return'A pessoa que liga você a esta família';
+  const t=(TT[p.g]||['antepassado','antepassada'])[p.s],via=cam(id).slice(1,-1).filter(x=>x[0]!=='@').map(x=>cur(x).split(/,? /)[0]);
+  return(anon?`${p.s?'Sua':'Seu'} ${t}`:`${G1(t)} de ${eu.nome.split(/,? /)[0]}`)+(via.length?`. Caminho: ${via.join(', ')}`:'')};
+const fato=(t,x)=>x&&(x[0]||x[1])?`<dt>${t}</dt><dd>${e([x[0],x[1]].filter(Boolean).join(', '))}${x[2]?` <small>(${e(x[2])})</small>`:''}</dd>`:'';
+const elo=id=>`<button type="button" class="elo" data-p="${e(id)}">${e(nomeDe(id))}</button>`;
+const ficha=()=>{const id=foco,k=$('ficha'),p=pos.get(id),x=f(id),q=gente[id],vivo=VIVOS.includes(id);k.className='fi'+(p.g?'':' eu');k.style.setProperty('--l',cor(p.lado));let h='';
+  const pp=pais(id),cc=q&&q.c,par=cc&&[cc.a,cc.b].filter(z=>z&&z[2]!==id)[0],filho=p.filho;
+  if(x.foto)h+=foto(x.foto,x.leg,0);
+  if(id[0]==='@')h+=p.g?'<p>O nome desta pessoa não está na página. Você sabe quem é.</p>':`<p>Suba pela árvore para conhecer quem veio antes de você. São <b>${conta(id)} antepassados</b> com nome.</p>`;
+  else if(vivo){h+=`<p>${p.g?'De quem está vivo, ou pode estar, a página mostra só nome e parentesco.':`São <b>${conta(id)} antepassados</b> com nome. Toque em uma pessoa para ver a história dela.`}</p>`}
+  else{const d=fato('Nasceu',x.n)+fato('Casou',x.c)+fato('Morreu',x.m)+(x.t?`<dt>Trabalho</dt><dd>${e(x.t)}</dd>`:'')+(x.v?`<dt>Viagem</dt><dd>${e(x.v)}</dd>`:'')+(!x.n&&!x.m&&cc.onde?`<dt>Lugar</dt><dd>${e(cc.onde)}</dd>`:'');h+=d?`<dl>${d}</dl>`:'<p>Desta pessoa, por enquanto, só sabemos o nome.</p>'}
+  h+=(par?`<h4>Com quem</h4><p>${elo(par[2])}</p>`:'')+(pp?`<h4>Pais</h4><p>${pp.filter(z=>z&&z[0]!=='@').map(elo).join(' e ')||'Pelo lado que liga você a esta família'}</p>`:id[0]==='@'?'':'<h4>Pais</h4><p>Ainda não sabemos os nomes.</p>');
+  const fs=x.f||(filho&&filho[0]!=='@'?[[cur(filho),'']]:[]);if(p.g&&id[0]!=='@'&&(fs.length||x.ft))h+=`<h4>Filhos</h4><ul>${fs.map(z=>`<li>${e(z[0])}${z[1]?` <small>${e(z[1])}</small>`:''}</li>`).join('')}</ul>${x.ft?`<p><small>${e(x.ft)}</small></p>`:''}`;
+  if(x.k)h+=`<h4>Curiosidades</h4><ul>${x.k.map(z=>`<li>${e(z)}</li>`).join('')}</ul>`;
+  if(p.g&&cc&&cc.nivel){const ps=[...(cc.link?[{t:cc.papel,link:cc.link}]:[]),...(x.p||[])].filter((z,i,a)=>a.findIndex(w=>w.link===z.link)===i);h+=`<h4>Como sabemos</h4><p><span class="selo n${cc.nivel}" style="display:inline-block;width:12px;height:12px;vertical-align:-1px"></span> <b>${N[cc.nivel][0]}</b>: pais de ${e(cc.filho)}. ${e(cc.prova)}</p>${vivo?'':`<p class="papeis">${ps.map(z=>`<a href="${e(z.link)}" target="_blank" rel="noopener noreferrer">${e(z.t)}</a>`).join('')}${x.fs?`<a href="https://www.familysearch.org/pt/tree/person/details/${e(x.fs)}" target="_blank" rel="noopener noreferrer">Ficha no FamilySearch</a>`:''}</p>`}`}
+  h+=`<div class="acoes">${pp&&raiz!==id?`<button type="button" data-s="${e(id)}">Subir a árvore a partir daqui</button>`:''}${q?`<button type="button" hidden data-id="${e(id)}" data-nome="${e(q.nome)}">Sei algo sobre esta pessoa</button>`:''}</div>`;
+  k.innerHTML=`<div class="cab">${id[0]==='@'?'':foto(id,curto(id),72)}<div><h3>${e(id[0]==='@'&&p.g?cur(id):nomeDe(id))}</h3><p>${e(paren(id))}</p></div></div><div class="corpo">${h}</div>`;k.querySelector('.corpo').scrollTop=0;ligar()};
+const G=()=>jan.clientWidth>680?4:3;
+const abre=(id,sobe)=>{if(!pos.has(id))return;foco=id;const v=cam(id);
+  if(sobe)raiz=id;else if(!v.includes(raiz)||pos.get(id).g-pos.get(raiz).g>=G())raiz=v[Math.max(0,v.length-G()+1)]||eu.id;
+  desenha();leque();ficha()};
+const ver=(id,rolar)=>{if(!pos.has(id)){montar({id:D.inicio});cabeca()}if(!pos.has(id))return;abre(id);if(rolar)$(jan.clientWidth>680?'arvore':'ficha').scrollIntoView({block:'start'})};
+const cabeca=()=>{$('nomeEu').textContent=eu.nome==='Você'?'você':cur(eu.id);document.querySelectorAll('#escolhas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===(eu.q.chave||eu.q.id)))};
+const guarda=()=>{try{localStorage.setItem('familia-eu',JSON.stringify(eu.q))}catch{}};
+const sou=q=>{if(!montar(q)){$('aviso').textContent='Os pais dessa pessoa ainda não foram achados. Escolha outro parentesco ou outra pessoa.';return}$('aviso').textContent='';cabeca();guarda();desenha();leque();ficha();fecha(false)};
+const fecha=v=>{$('sou').hidden=!v;$('abreSou').setAttribute('aria-expanded',v)};
+// Botões da família: só aparecem se o servidor fornecer window.enviarContribuicao(id, nome).
+const ligar=()=>{const ok=typeof window.enviarContribuicao==='function';document.querySelectorAll('button[data-id]').forEach(b=>b.hidden=!ok)};
+const rapidos=[...D.rapidos.split(' ').map(id=>({id,t:gente[id].nome})),...Object.entries(irm).map(([k,s])=>({nome:s.nome,rel:'irmao',de:s.de,chave:k,t:s.nome}))];
+$('escolhas').innerHTML=rapidos.map(q=>`<button type="button" data-e="${e(q.chave||q.id)}">${e(q.t)}</button>`).join('');
+const todosId=Object.keys(gente);$('souDe').innerHTML=D.niveis.map(r=>`<optgroup label="${e(r.nome)}">${r.casais.flatMap(c=>[c.a,c.b]).filter(Boolean).map(q=>`<option value="${e(q[2])}">${e(q[0])}</option>`).join('')}</optgroup>`).join('');
+$('souDe').value=D.inicio;$('nomes').innerHTML=todosId.map(i=>`<option value="${e(gente[i].nome)}">`).join('');
+$('lista').innerHTML=D.niveis.map((r,i)=>{const g=r.casais.flatMap(c=>[c.a,c.b].filter(Boolean).map(q=>[q,c]));return`<section><h3>${e(r.nome)}${r.total>1?` <span>${g.length} de ${r.total}</span>`:''}</h3>${g.map(([q,c])=>`<button type="button" data-v="${e(q[2])}"><span class="selo n${c.nivel||4}"></span><span>${e(q[0])}</span><span>${e(anos(q[2]))}</span></button>`).join('')}</section>`}).join('');
+const todos=D.niveis.flatMap(r=>r.casais).filter(p=>p.nivel);
+$('niveis').innerHTML=[3,4,2,1].map(n=>`<li class="n${n}"><span class="selo"></span><span><b>${N[n][0]}</b>: ${N[n][1]} (${todos.filter(p=>p.nivel===n).length})</span></li>`).join('');
+const linha=x=>`<li><time>${e(x[0])}</time><div><h3>${e(x[1])}</h3><p>${e(x[2])}</p></div></li>`;
+$('fam').innerHTML=D.familias.map(x=>`<li><h3>${e(x[0])}</h3><p>${e(x[1])}</p></li>`).join('');$('lf').innerHTML=D.falta.map(x=>`<li><h3>${e(x[0])}</h3><p>${e(x[1])}</p></li>`).join('');$('ld').innerHTML=D.diario.slice(0,5).map(linha).join('');$('ld2').innerHTML=D.diario.slice(5).map(linha).join('');$('em').textContent=D.atualizado;
+$('titulo').textContent=D.titulo;
+const R=D.rios,EX=[5,33,63,94],NX=[6.5,19,31.5,44,56.5,69,81.5,94];
+$('rio').setAttribute('aria-label','Rios que se juntam. '+R.nascentes.map(n=>`${n[1]}, de ${n[0]}, passa por ${R.encontros[n[2]]}`).join('. ')+`. Todos chegam a ${R.foz}.`);
+$('mapa').innerHTML=R.nascentes.map((n,i)=>`<path d="M${NX[i]} 14C${NX[i]} 38 ${EX[n[2]]} 34 ${EX[n[2]]} 54" stroke="var(--agua)" stroke-width="14" ${n[3]?'stroke-dasharray="16 20"':''}/>`).join('')+EX.map(x=>`<path d="M${x} 54C${x} 78 50 70 50 90" stroke="var(--agua)" stroke-width="24"/>`).join('')+'<path d="M50 90V100" stroke="var(--agua)" stroke-width="40"/>';
+$('rot').innerHTML=R.nascentes.map((n,i)=>`<b class="nasc" style="left:${NX[i]}%">${e(n[0])}<small>${e(n[1])}</small></b>`).join('')+[...R.encontros.map((l,i)=>[EX[i],54,l]),[50,88,R.foz]].map(([x,y,l])=>`<i style="left:${x}%;top:${y}%"></i><b class="foz" style="left:${x}%;top:${y}%${x>90?';transform:translate(calc(-100% - 18px),-50%)':''}">${e(l)}</b>`).join('');
+$('abreSou').addEventListener('click',()=>fecha($('sou').hidden));
+$('escolhas').addEventListener('click',v=>{const b=v.target.closest('button');if(b)sou(rapidos.find(q=>(q.chave||q.id)===b.dataset.e))});
+$('livre').addEventListener('submit',v=>{v.preventDefault();sou({nome:$('souNome').value.trim()||'Você',rel:$('souRel').value,de:$('souDe').value})});
+$('busca').addEventListener('change',v=>{const t=v.target.value.trim().toLowerCase(),i=t&&(todosId.find(k=>gente[k].nome.toLowerCase()===t)||todosId.find(k=>gente[k].nome.toLowerCase().includes(t)));if(i){v.target.value='';ver(i)}});
+document.addEventListener('click',v=>{const b=v.target.closest('[data-p],[data-s],[data-v],button[data-id]');if(!b)return;const d=b.dataset;
+  if(d.id){if(window.enviarContribuicao)d.id==='geral'?window.enviarContribuicao():window.enviarContribuicao(d.id,d.nome)}
+  else if(d.v)ver(d.v,true);else if(d.s)abre(d.s,true);else{const dentro=jan.contains(b);abre(d.p);if(dentro)jan.querySelector(`[data-p="${CSS.escape(d.p)}"]`)?.focus({preventScroll:true})}});
+const ir=()=>{const h=location.hash;if(h.startsWith('#/pessoa/'))ver(decodeURIComponent(h.slice(9)),true)};
+let q0={id:D.inicio};try{const g=JSON.parse(localStorage.getItem('familia-eu'));if(g&&(gente[g.id]||gente[g.de]))q0=g}catch{}
+if(!montar(q0))montar({id:D.inicio});cabeca();desenha();leque();ficha();
+const olho=new ResizeObserver(()=>{if(jan.clientWidth!==larg)desenha()});olho.observe(jan);
+ligar();addEventListener('familia-pronta',ligar);addEventListener('load',()=>{ligar();ir()});addEventListener('hashchange',ir);
+}</script>
+<script>{
+// Mapa da família. As cidades e os passos ficam em dados/mapa-da-familia.js; aqui ficam os desenhos e o contorno. O contorno é desenho simplificado; as cidades estão no lugar certo.
+// De quem está vivo, ou pode estar, nada entra aqui.
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const F=window.FICHAS,NOME={};window.DADOS.niveis.forEach(r=>r.casais.forEach(c=>[c.a,c.b].forEach(q=>{if(q)NOME[q[2]]=q[0]})));
+/* ---------- desenhos: 120 x 120, luz vindo da esquerda ---------- */
+const N='#101c52',V='#c9252d',V2='#94161d',A='#ffd03b',B='#fff',S='#d5dcf3',T='#e9b98a',T2='#c98f5c',G='#3f9b57',G2='#2a7541',G3='#7cc47f',AG='#3f8fe0',AG2='#8fd0ff',PE='#8a93b8',PE2='#6a7299';
+const r=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`,p=(d,c,o='')=>`<path d="${d}" fill="${c}" ${o}/>`,c=(x,y,q,k)=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${k}"/>`,l=(d,k,w)=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ceu=(k,sol,kx=88,ky=30)=>r(0,0,120,120,k)+(sol?c(kx,ky,12,sol):'')+`<g fill="#fff" opacity=".75"><path d="M14 30q2-8 10-7q5-8 13-2q9-1 9 9z"/></g>`;
+const morro=(y,k,a=16)=>p(`M-4 ${y+a}C20 ${y-a} 42 ${y-a} 62 ${y+4}S104 ${y-a+4} 124 ${y+6}V124H-4Z`,k);
+const igr=(x,y,s,t=V,w=B)=>`<g transform="translate(${x} ${y}) scale(${s})">${r(0,-22,26,22,w)}${r(18,-22,8,22,S)}${p('M-2-22L13-34L28-22Z',t)}${p('M13-34L28-22H18Z',V2,'opacity=".6"')}${r(-13,-42,13,42,w)}${r(-5,-42,5,42,S)}${p('M-15-42L-6.5-60L2-42Z',t)}${l('M-6.5-60V-68M-9.5-65H-3.5',N,1.8)}${p('M-9.5-28a3 3 0 0 1 6 0v7h-6Z',N)}${p('M9 0v-9a4 4 0 0 1 8 0v9Z',N)}</g>`;
+const casa=(x,y,s,w=B,t=V)=>`<g transform="translate(${x} ${y}) scale(${s})">${r(0,-13,24,13,w)}${r(16,-13,8,13,S)}${p('M-3-13L4-22H21L27-13Z',t)}${r(4,-9,5,9,N)}${r(13,-9,5,5,AG)}</g>`;
+const arv=(x,y,s,k=G2)=>`<g transform="translate(${x} ${y}) scale(${s})">${r(-1.5,-10,3,10,'#6b4226')}${c(0,-16,8,k)}${c(-3,-18,4,G3)}</g>`;
+const cip=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${p('M0-34C7-22 7-6 0 0C-7-6-7-22 0-34Z',G2)}${p('M0-34C-7-22-7-6 0 0Z',G)}</g>`;
+const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${l('M0 0Q3-16 1-30','#7a4b2a',3)}${l('M1-30Q-8-36-14-27M1-30Q10-37 16-27M1-30Q-4-41-12-38M1-30Q6-41 13-38',G2,3.4)}</g>`;
+const mand=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${l('M0 0V-32M0-10H-9V-22M0-15H9V-27',G2,6)}${l('M-1-3V-31',G3,1.6)}</g>`;
+const cafe=(y,n=5)=>Array.from({length:n},(_,i)=>{const yy=y+i*9,s=.7+i*.16;return Array.from({length:12},(_,j)=>c(-6+j*12*s+(i%2)*5,yy,4.2*s,i%2?G2:G)+c(-7+j*12*s+(i%2)*5,yy-1,1.1*s,V)).join('')}).join('');
+const trem=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${l('M-40 1H70','#5a4a42',2)}${r(0,-15,26,11,N)}${r(20,-23,12,19,V)}${r(23,-20,6,6,AG2)}${r(5,-22,5,8,N)}${r(36,-19,26,14,V2)}${r(40,-16,5,5,A)}${r(48,-16,5,5,A)}${[5,14,25,42,56].map(q=>c(q,-3,3.6,PE2)).join('')}<g opacity=".8">${c(6,-28,4,B)}${c(0,-34,5,B)}${c(-9,-39,6,B)}</g></g>`;
+const navio=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${r(-11,-20,24,9,B)}${r(5,-20,8,9,S)}${r(-6,-33,6,13,V)}${r(3,-33,6,13,V)}${r(-6,-33,6,3,N)}${r(3,-33,6,3,N)}${l('M-21-11V-32M22-11V-30M-21-32L-6-20M22-30L10-20',N,1.2)}${p('M-31-12H32L25 1H-24Z',N)}${p('M-28-5H28.5L25 1H-24Z',V)}<g opacity=".85">${c(8,-39,4,B)}${c(15,-44,5.5,B)}${c(25,-48,7,B)}</g></g>`;
+const onda=(y,k=AG,k2=AG2)=>r(0,y,120,120-y,k)+[0,1,2].map(i=>l(`M${-8+i*7} ${y+9+i*11}q8-5 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0`,k2,1.8)).join('');
+const D={
+moliceiro:()=>ceu('#bfe4ff',A)+r(0,66,120,10,T)+[[8,V],[34,AG],[60,G]].map(([x,k])=>r(x,46,22,24,B)+[0,1,2,3].map(i=>r(x+1+i*6,46,3,24,k)).join('')+p(`M${x-2} 46L${x+11} 34L${x+24} 46Z`,k)+r(x+8,58,6,12,N)).join('')+onda(72)+p('M22 88Q18 74 30 68Q29 82 40 88H88Q98 84 98 70Q108 82 96 96Q60 104 30 97Q24 94 22 88Z',N)+p('M22 88Q18 74 30 68Q29 82 34 86Z',V)+l('M36 91Q62 97 92 91',A,3)+l('M62 88V46','#7a4b2a',2.4)+p('M63 48Q88 58 84 80H63Z',B)+p('M63 48Q88 58 84 80H76Q78 62 63 48Z',S),
+montanha:()=>ceu('#cfe9ff')+p('M-6 78L26 26L44 52L66 18L92 58L104 44L128 80Z',PE)+p('M66 18L92 58L104 44L128 80H70L74 52Z',PE2)+p('M26 26L16 42L25 39L31 46L36 40Z',B)+p('M66 18L54 37L64 33L70 42L78 36Z',B)+morro(76,G3)+morro(92,G)+igr(56,94,.82,V,'#fff3dc')+cip(28,98,.9)+cip(18,101,.7)+cip(94,98,1)+casa(88,108,.75,'#ffe9c0'),
+canais:()=>ceu('#ffd9b8',A,20,34)+r(76,34,13,44,'#c8643e')+r(84,34,5,44,V2)+r(75,28,15,8,B)+p('M75 28L82.5 10L90 28Z',G2)+r(8,56,62,24,'#ffe0bd')+r(94,54,30,26,'#f3b08c')+p('M22 56a13 14 0 0 1 26 0Z',B)+p('M36 42a13 14 0 0 1 12 14H38Z',S)+r(33,34,4,9,B)+[13,23,33,43,53].map(x=>p(`M${x} 80v-10a4 4 0 0 1 8 0v10Z`,N)).join('')+[98,108].map(x=>r(x,61,5,9,N)).join('')+onda(80,'#2f9aa6','#a9e6df')+p('M22 98Q36 104 78 103Q96 102 100 86Q104 106 82 110H42Q26 108 22 98Z',N)+l('M100 86L104 84',A,3)+l('M42 102V78M42 88L30 112','#7a4b2a',2)+c(42,76,3.6,T)+p('M38 80H46L47 94H37Z',V),
+ciprestes:()=>ceu('#d6ecff',A,24,32)+r(0,64,120,60,G3)+r(0,76,120,5,G)+r(72,24,12,48,'#c8643e')+r(79,24,5,48,V2)+p('M70 24L78 8L86 24Z',N)+casa(86,72,.9,'#ffe9c0')+casa(42,72,.9)+[14,24,34].map(x=>cip(x,76,.95)).join('')+p('M-4 124C30 96 66 108 74 88C78 80 100 82 124 78V92C104 92 96 96 92 104C88 114 70 118 62 124Z',AG)+l('M12 118C40 102 72 106 82 94',AG2,2),
+porto:()=>ceu('#cfe9ff')+morro(56,'#a7c98d')+[[4,60,'#ffc78f'],[18,56,'#f59b87'],[32,60,'#ffe0a3']].map(([x,y,k])=>r(x,y,13,24,k)+r(x+3,y+4,3,4,N)+r(x+8,y+4,3,4,N)+r(x+3,y+12,3,4,N)).join('')+p('M84 80L88 60H106L112 80Z',PE2)+r(92,38,10,24,B)+r(98,38,4,24,S)+r(90,34,14,4,N)+r(94,20,7,14,B)+c(97.5,17,4,A)+onda(78)+navio(48,104,.95),
+cupula:()=>ceu('#d6ecff',A)+r(0,74,120,50,G3)+p('M34 74V50H76V74Z','#ffe0bd')+r(62,50,14,24,T)+p('M42 50a13 15 0 0 1 26 0Z',V)+p('M57 35.5a13 15 0 0 1 11 14.5H60Z',V2)+r(53,28,4,8,B)+[40,50,60].map(x=>p(`M${x} 74v-11a4 4 0 0 1 8 0v11Z`,N)).join('')+cip(18,82,1)+cip(26,84,.8)+cip(92,82,1)+[0,1,2,3].map(i=>l(`M${-6+i*34} 122L${40+i*13} 88`,A,4)).join(''),
+baia:()=>ceu('#bfe4ff',A)+p('M-4 80Q14 34 34 62Q54 36 70 80Z',G2)+p('M34 62Q54 36 70 80H44Z',G)+p('M84 80Q104 48 124 70V80Z',G2)+[70,80,92].map((x,i)=>r(x,64-i%2*5,9,18+i%2*5,[B,T,'#ffc78f'][i])).join('')+onda(79)+navio(62,106,1.25),
+metropole:()=>ceu('#ffd9a0',V,20,32)+[[0,62,16],[14,50,12],[84,46,14],[98,58,12],[108,50,14]].map(([x,y,w])=>r(x,y,w,70,'#8794cf')).join('')+[[4,74,20],[78,68,18],[96,78,26]].map(([x,y,w],i)=>r(x,y,w,50,[N,'#2c3f94',N][i])+Array.from({length:9},(_,j)=>r(x+3+(j%3)*5.5,y+6+(j/3|0)*9,3,4,A)).join('')).join('')+r(38,52,42,72,B)+r(64,52,16,72,S)+r(44,34,30,20,B)+r(62,34,12,20,S)+r(50,22,18,14,B)+r(61,22,7,14,S)+r(55,14,8,9,B)+l('M59 14V2',N,2)+p('M59 2l9 3-9 3z',V)+Array.from({length:30},(_,j)=>r(42+(j%6)*6,58+(j/6|0)*9,2.6,5,'#6472ad')).join('')+Array.from({length:8},(_,j)=>r(48+(j%4)*6,38+(j/4|0)*7,2.4,4,'#6472ad')).join('')+r(0,108,120,12,G2)+[8,24,92,108].map(x=>c(x,107,7,G)).join(''),
+igrejatrem:()=>ceu('#cfe9ff',A)+morro(70,G3)+igr(52,82,1,V)+arv(18,88,1.3)+arv(100,90,1.4)+arv(86,86,1)+r(0,88,120,34,G)+trem(38,112,.95),
+casatrem:()=>ceu('#ffe3b3',A,96,28)+morro(66,G3)+casa(12,82,1.7,'#ffe9c0')+arv(74,82,1.2)+arv(92,84,1.5)+r(0,82,120,40,T)+trem(40,108,1.05),
+fazenda:()=>ceu('#cfe9ff',A)+morro(58,G3)+r(28,46,62,26,B)+r(66,46,24,26,S)+p('M22 46L34 32H84L96 46Z',V)+p('M68 32H84L96 46H74Z',V2)+[34,46,58,70,80].map(x=>r(x,53,6,10,AG)).join('')+r(54,60,8,12,N)+palm(16,76,1.15)+palm(104,76,1.15)+r(0,72,120,50,G3)+cafe(80,5),
+cafezal:()=>ceu('#ffe3b3',A,26,34)+morro(60,G)+morro(74,G3)+casa(74,76,1.1)+cafe(80,5),
+vila:()=>ceu('#cfe9ff',A)+morro(62,G)+igr(50,80,.95,N,'#fff3dc')+casa(82,82,.95)+casa(10,82,.95,'#ffe9c0')+r(0,80,120,42,G3)+cafe(88,4),
+solnascente:()=>r(0,0,120,120,'#ffb27a')+r(0,0,120,34,'#ffd9a0')+c(60,68,27,A)+[...Array(9)].map((_,i)=>{const a=Math.PI*(i+.5)/9;return l(`M${60-34*Math.cos(a)} ${68-34*Math.sin(a)}L${60-45*Math.cos(a)} ${68-45*Math.sin(a)}`,A,3.4)}).join('')+r(0,68,120,56,G2)+[...Array(8)].map((_,i)=>l(`M60 68L${-50+i*31.5} 124`,G3,2.6)).join('')+casa(86,76,.9)+arv(18,76,1.1),
+estacao:()=>ceu('#cfe9ff',A,96,24)+morro(58,G)+r(14,50,62,26,'#ffe9c0')+r(56,50,20,26,T)+p('M6 50L18 36H72L84 50Z',V)+p('M56 36H72L84 50H62Z',V2)+[20,34,48,62].map(x=>p(`M${x} 76v-13a4 4 0 0 1 8 0v13Z`,N)).join('')+c(45,43,4.6,B)+l('M45 43V40M45 43H47.5',N,1.1)+arv(100,80,1.5)+r(0,76,120,46,G3)+trem(44,97,.95)+cafe(108,2),
+igrejaazul:()=>ceu('#ffe3b3',A,94,28)+morro(56,G2)+morro(68,G)+igr(28,84,.95,AG)+casa(66,84,1.15,'#e9b98a','#7a4b2a')+arv(104,86,1.3)+r(0,84,120,40,'#d98a52')+p('M46 124L56 84H64L76 124Z',T)+cafe(98,3),
+estrada:()=>ceu('#ffe3b3',A,24,30)+r(0,78,120,46,G3)+p('M46 124L56 78H66L78 124Z',T)+igr(56,80,.85,G2)+arv(22,90,1.4)+arv(38,83,.9)+arv(100,90,1.4)+arv(86,83,.9)+arv(12,112,1.8)+arv(110,112,1.8),
+serra:()=>ceu('#cfe9ff',A,98,24)+p('M-4 70L24 34L48 58L76 28L124 72V90H-4Z',PE)+p('M76 28L124 72V90H84L88 52Z',PE2)+morro(64,G)+igr(54,82,.8)+casa(80,84,.8)+casa(20,84,.8,'#ffe9c0')+morro(84,G3,8)+cafe(97,3),
+vaca:()=>ceu('#cfe9ff')+morro(54,G2)+morro(66,G)+morro(82,G3)+casa(18,80,1.05)+igr(84,78,.6,V)+`<g transform="translate(56 106)">${r(-14,-15,26,12,B)}${p('M-10-15h9v7q-6 3-9-2Z',N)}${p('M4-15h7v5q-5 2-7-2Z',N)}${[-12,-7,4,9].map(x=>r(x,-4,3,9,B)).join('')}${r(-23,-19,11,8,B)}${r(-25,-14,5,5,T)}${l('M-20-19L-22-23M-14-19L-12-23',T2,1.8)}</g>`,
+matriz:()=>ceu('#ffe3b3',A,100,26)+morro(68,G3)+r(40,52,40,34,B)+r(64,52,16,34,S)+[36,70].map(x=>r(x,36,14,50,B)+r(x+9,36,5,50,S)+p(`M${x-2} 36L${x+7} 10L${x+16} 36Z`,N)+p(`M${x+4} 54v-7a3 3 0 0 1 6 0v7Z`,V)).join('')+p('M50 52L60 38L70 52Z',N)+c(60,60,5,V)+c(60,60,2.4,A)+p('M55 86V76a5 5 0 0 1 10 0V86Z',N)+arv(16,92,1.3)+arv(106,92,1.3)+r(0,86,120,14,G)+onda(96),
+riachos:()=>ceu('#cfe9ff',A)+morro(56,G)+morro(70,G3)+casa(46,74,1)+arv(38,76,1)+arv(82,76,1.1)+p('M-4 70C20 74 34 86 52 96L58 90C44 80 26 66-4 62Z',AG)+p('M124 72C100 76 86 86 70 96L62 90C78 78 98 66 124 63Z',AG)+p('M50 92C58 98 50 110 42 124H80C74 110 66 100 70 92Z',AG)+l('M2 67Q28 72 48 88M118 69Q92 74 72 88M58 100Q58 112 56 120',AG2,2.2)+arv(14,104,1.4)+arv(102,106,1.5),
+cercado:()=>ceu('#cfe9ff',A,96,26)+p('M-4 74Q30 24 66 66Q92 36 124 72V90H-4Z',G2)+p('M30 47Q52 46 66 66Q92 36 124 72V90H50Z',G,'opacity=".7"')+r(0,78,120,46,G3)+casa(12,84,1,'#ffe9c0')+igr(54,86,.9,V)+casa(84,84,1)+[8,30,52,74,96].map(x=>l(`M${x} 100h16M${x+2} 95v14M${x+14} 95v14`,B,2.4)).join('')+l('M0 106H120',B,2),
+terravermelha:()=>ceu('#ffe3b3',A,24,28)+[14,32,92,108].map((x,i)=>r(x-1.5,30+i%2*6,3.5,50,'#6b4226')+c(x,34+i%2*6,11,G2)+c(x-4,31+i%2*6,5,G)).join('')+casa(44,76,1.4,'#e9b98a','#7a4b2a')+r(0,74,120,50,'#b5452c')+[0,1,2,3].map(i=>l(`M${-20+i*48} 124L${36+i*17} 78`,'#8e3020',3)).join('')+cafe(92,3),
+barcoavela:()=>ceu('#ffe3b3',A,98,26)+p('M4 74Q16 22 38 30Q58 36 66 74Z',T2)+p('M38 30Q58 36 66 74H46Q50 48 38 30Z','#a56c3e')+[[62,66,B],[74,64,'#ffc78f'],[86,67,AG2],[98,64,B]].map(([x,y,k])=>casa(x,76,.55,k)).join('')+onda(74)+p('M24 98H92Q88 108 78 109H38Q28 107 24 98Z',N)+l('M27 101H90',A,2)+p('M54 97V52Q30 62 30 94Z',V)+p('M60 97V44Q88 58 86 94Z',A)+p('M60 97V44Q70 60 70 95Z',B)+l('M57 98V42','#7a4b2a',2.4),
+sertao:()=>ceu('#ffd9a0',V,96,28)+morro(54,'#8fae6b')+morro(68,'#b9a05a')+igr(48,86,1.1,AG)+casa(82,88,.9,'#ffc78f')+r(0,86,120,40,T)+mand(18,104,1.25)+mand(104,112,1.1)+p('M44 124Q52 104 60 86H66Q64 104 76 124Z','#f7d9ad'),
+mandacaru:()=>ceu('#ffd9a0',V,24,30)+p('M-4 70L30 52L60 66L96 46L124 64V80H-4Z',T2)+r(0,72,120,12,T)+casa(28,80,1,'#fff3dc')+casa(58,80,1,AG2)+mand(100,86,1.3)+onda(88)+mand(12,90,1),
+chapada:()=>ceu('#cfe9ff',A,20,24)+p('M-4 74L6 44H40L50 74Z',T2)+p('M28 44H40L50 74H36Z','#a56c3e')+p('M54 74L68 30H104L122 74Z','#d98a52')+p('M88 30H104L122 74H98Z','#a56c3e')+l('M10 54H42M66 44H106M62 56H112',T,2)+r(0,74,120,50,'#b9a05a')+casa(38,86,1.05,B)+casa(68,86,1.05,'#ffc78f')+mand(16,100,1.1)+[[40,104],[58,112],[82,102],[100,110]].map(([x,y])=>p(`M${x} ${y-7}L${x+2} ${y-2}L${x+7} ${y}L${x+2} ${y+2}L${x} ${y+7}L${x-2} ${y+2}L${x-7} ${y}L${x-2} ${y-2}Z`,A)).join(''),
+linhatrem:()=>ceu('#ffe3b3',A,94,28)+morro(62,G3)+casa(66,78,1.3)+arv(18,80,1.6)+arv(44,78,1.1)+r(0,78,120,46,G)+trem(36,100,1)+l('M0 114H120',A,4)
+};
+/* ---------- cidades: longitude, latitude, onde procurar nas fichas ---------- */
+const CID=window.MAPA.cidades;
+/* ---------- o tempo: a=ano, f=família, c=cidades, v=viagens [caminho, tracejada?], q=pessoas ---------- */
+const FAM=window.MAPA.familias,PASSOS=window.MAPA.passos;
+/* ---------- terra ---------- */
+const MAR={MA:[[-36.35,-10.7],[-37.2,-13.5],[-37.9,-18],[-40.3,-23.2],[-44.5,-24.6]],MI:[[8,43.6],[4.5,40.8],[-.2,37.2],[-5.7,35.95],[-13,32],[-20.5,17],[-28,2],[-33,-12],[-38.5,-21.5],[-44.5,-24.8],[-46.33,-24.02]],MP:[[-10.5,39],[-16,32],[-21.5,17],[-28.8,2],[-33.6,-12],[-39,-21.5],[-44.5,-24.6]]};
+const TERRA=['-77.3 8.7 -75.6 10.6 -74.8 11.1 -72 12.1 -71.3 11 -71.6 9.2 -70 11.9 -68.2 10.6 -65 10.1 -62.5 10.7 -60.8 9.3 -60 8.5 -57.5 6.2 -55 5.9 -52.9 5.3 -51.6 4.2 -50 1.8 -50.4 -.1 -48.5 -.7 -47.4 -.6 -44.6 -1.9 -44.3 -2.6 -41.5 -2.9 -40 -2.8 -38.5 -3.7 -37.2 -4.7 -35.6 -5.1 -35.2 -5.8 -34.8 -7.2 -34.9 -8.3 -35.3 -9.2 -35.7 -9.7 -36.4 -10.5 -37 -11 -37.8 -12.3 -38.4 -13 -39 -14 -39 -15.5 -39.2 -17.3 -39.7 -18.5 -39.8 -19.7 -40.4 -20.6 -41 -21.8 -42 -23 -43.2 -23 -44.3 -23.05 -45.07 -23.43 -45.4 -23.8 -46.3 -24 -47 -24.4 -47.9 -25.1 -48.5 -25.8 -48.6 -26.9 -48.6 -28.2 -49.7 -29.3 -50.6 -30.9 -52.2 -32.2 -53.4 -33.8 -54.9 -34.9 -56.2 -34.9 -57.9 -34.4 -58.4 -34 -57.4 -36.1 -56.7 -36.5 -57.6 -38.1 -62 -39 -62.2 -40.8 -65 -41 -65 -43 -67.5 -46 -65.8 -47.8 -69 -51 -68.4 -52.4 -75 -52 -75.5 -46.8 -72.8 -42 -73.6 -37.2 -71.5 -33 -71.5 -30 -70.2 -20 -70.4 -18.3 -76.2 -14 -79 -8 -81.2 -6 -81.3 -4.5 -80 -3 -80.9 -1 -79 1.6 -77.5 3.8 -77.3 6.5',
+'-5.9 35.8 -6.8 34 -9.8 31.5 -9.8 29.8 -13 27.8 -15 25 -17 21 -16.3 19 -16.5 16 -17.4 14.7 -16.8 13 -16.7 12.3 -15 10.8 -13.3 9 -11.4 6.8 -9 5 -7.5 4.4 -4 5.2 -2 4.8 1 5.9 4.4 6.4 6 4.3 8.5 4.6 9.5 3.8 9.4 1 9 -1 11.8 -4.7 13.3 -8.8 13.7 -10.8 12.5 -13.5 11.8 -17 14.4 -22.5 15.2 -27 18.3 -34 20 -34.8 27 -33.8 31 -30 32.8 -26 35.5 -24 35 -20 40.5 -14.5 39 -6 40.5 -3 47 4 51 11.8 43 12 37 21 32.5 30 32 31.2 29 30.9 25 31.6 23 32.7 20 32.5 20 30.5 15.5 32.2 11 33.5 10.2 34.3 11 37 9.8 37.3 6 36.9 3 36.9 -2 35.1 -5.3 35.9',
+'-5.6 36 -6.3 36.6 -7.4 37.2 -8.9 37 -8.8 38.4 -9.5 38.8 -8.9 40.2 -8.76 40.55 -8.74 40.8 -8.65 41.2 -8.9 42.2 -9.3 43 -8 43.7 -5 43.6 -1.8 43.4 -1.2 44.6 -1.2 46 -2.5 47.3 -4.7 48 -4.6 48.6 -1.5 48.7 -1.6 49.7 .2 49.5 1.6 50.2 1.7 50.9 4 51.8 5 53.2 8.5 53.8 8.3 55.5 8.2 57 10.6 57.7 10.5 55.5 11 54 14 54 19 54.5 21 55.5 24 59 28 60 100 62 100 14 80 8 76 9 73 19 66 25 57 27 50 30 56 26 59.5 22.5 52 16 43 13 39 21 35 28 34.5 31.5 36 36 32 36.2 30 36.5 27.5 37 26.3 39.5 27 40.6 23.5 40.3 23 39 24 37.8 22.5 36.5 21.5 37.5 20.5 39 19.4 40.5 19.4 41.8 17 43 15.2 44.2 14.5 45.2 13.9 44.8 13.5 45.4 13.75 45.65 13.1 45.65 12.6 45.47 12.42 45.35 12.3 45.2 12.35 45.05 12.55 44.95 12.4 44.75 12.28 44.5 12.35 44.25 12.6 44.05 13.5 43.6 14 42.6 15.1 41.95 16.2 41.8 16 41.4 18.5 40.1 18.35 39.8 17 40.5 16.6 39.8 17.1 39 16.1 37.95 15.65 38 16.1 39 15.6 40 14.4 40.8 12.5 41.5 11 42.4 10.4 43.3 10.2 43.95 8.9 44.4 7.5 43.75 6 43.1 4.5 43.4 3.1 43.1 3.2 41.9 .7 40.8 -.3 39.5 .1 38.7 -.7 37.6 -2.1 36.7 -4.5 36.7',
+'-5.6 50 -3 50.7 1.3 51.2 1.7 52.6 0 53.5 -2 55.8 -2 57.5 -5 58.5 -5 55 -3 54 -4.6 53 -3.2 51.5 -5 51.7','-10 51.7 -6.3 52.2 -6 54.5 -8 55.2 -10 54','12.5 38 15.5 38.2 15.1 36.7 12.6 37.5','8.4 39 9.6 39.2 9.7 40.8 8.3 40.9','8.7 41.6 9.4 41.5 9.4 42.9 8.7 42.5','23.5 35.4 26.2 35.2 24.8 34.9','32.4 34.8 34.4 35.6 33.6 34.8'];
+const AG0=['28 42.5 29 41.3 35 42 41.5 41.5 38 44.5 33 45 30.5 46','12.2 45.25 12.16 45.35 12.25 45.47 12.45 45.55 12.56 45.49 12.4 45.38 12.29 45.24','-8.75 40.6 -8.7 40.66 -8.66 40.8 -8.68 40.86 -8.71 40.72 -8.74 40.64'];
+const UF={sp:'-51 -20.1 -51.6 -20.8 -52.1 -21.8 -53.1 -22.6 -52 -22.55 -51 -22.75 -50.2 -22.93 -49.7 -23.1 -49.6 -23.6 -49.3 -24.3 -49.2 -24.7 -48.6 -24.7 -48.1 -25.25 -47.5 -25.6 -44.5 -24.5 -44.75 -23.35 -44.2 -22.6 -45 -22.45 -45.7 -22.7 -46.35 -22.9 -46.5 -22.4 -46.65 -22 -46.55 -21.8 -46.5 -21.55 -46.6 -21.42 -46.85 -21.35 -47 -21 -47.2 -20.5 -47.2 -20 -48 -20.05 -49.2 -20.3 -50.2 -19.9',
+mg:'-51 -20.1 -51 -19.3 -49 -18.4 -47.4 -17.4 -47.3 -16 -46 -15 -45.9 -14.4 -43.8 -14.4 -42.5 -14.9 -41 -15.8 -40.5 -16.5 -40.2 -17.9 -41 -19 -41.8 -20.6 -42.3 -21.8 -44.2 -22.6 -45 -22.45 -45.7 -22.7 -46.35 -22.9 -46.5 -22.4 -46.65 -22 -46.55 -21.8 -46.5 -21.55 -46.6 -21.42 -46.85 -21.35 -47 -21 -47.2 -20.5 -47.2 -20 -48 -20.05 -49.2 -20.3 -50.2 -19.9',
+pr:'-53.1 -22.6 -54.2 -24 -54.6 -25.5 -53.6 -26.3 -51.2 -26.4 -49.5 -26.1 -48.6 -26 -47.8 -26 -47.5 -25.6 -48.1 -25.25 -48.6 -24.7 -49.2 -24.7 -49.3 -24.3 -49.6 -23.6 -49.7 -23.1 -50.2 -22.93 -51 -22.75 -52 -22.55',
+ba:'-37 -11.6 -37 -14 -38 -18.6 -39.7 -18.3 -40.2 -17.9 -40.5 -16.5 -41 -15.8 -42.5 -14.9 -43.8 -14.4 -45.9 -14.4 -46.1 -13.2 -46.3 -11.6 -45.4 -10.7 -43.8 -9.5 -42.8 -9.6 -41.8 -9.3 -41.2 -8.7 -40.7 -9.4 -39.2 -8.7 -38.6 -8.9 -38.25 -9.35 -37.9 -10.6 -38.2 -11 -37.4 -11.5',
+al:'-38.25 -9.35 -37.9 -9 -37.2 -9 -36.9 -9.35 -36 -8.9 -35.15 -8.9 -34.6 -9 -35.5 -10.6 -36.3 -10.8 -36.4 -10.5 -36.9 -10.2 -37.44 -9.77 -37.9 -9.6',
+pt:'-8.87 41.87 -8.2 42.05 -8.1 41.8 -6.6 41.95 -6.2 41.6 -6.9 41 -7 39.7 -7.5 39.65 -7 38.2 -7.4 37.2 -7.4 36.6 -9.6 36.6 -10.2 38.8 -9.4 41.8',
+it:'7.5 43.75 7 44.2 6.9 45.2 7.9 45.95 8.5 46.3 9.2 46.1 10.2 46.6 11 46.8 12.2 47.05 13.7 46.5 13.6 45.9 13.8 45.6 13.2 45.2 14 44 16.5 42.4 19.2 40 15.5 36 12 35.8 12 38.6 11 41 9.8 43 9 43.9 7.6 43.4'};
+const RIOS=['-46 -23.55 -46.6 -23.52 -47.2 -23.2 -47.9 -22.9 -48.56 -22.5 -49 -22 -49.8 -21.4 -50.6 -20.95 -51.4 -20.65','-44.6 -22 -45.6 -21 -47.2 -20 -48 -20.05 -49.2 -20.3 -50.2 -19.9 -51 -20.1 -51.6 -20.8 -52.1 -21.8 -53.1 -22.6 -54.2 -24 -54.6 -25.5','-48.6 -24.2 -49.2 -23.5 -49.7 -23.1 -50.2 -22.93 -51 -22.75 -52 -22.55 -53.1 -22.6','-46 -20.2 -45.2 -18.2 -44.9 -16 -43.6 -14 -43.4 -12.5 -43 -11 -41.8 -9.7 -40.5 -9.4 -39.3 -8.6 -38.6 -8.9 -38.25 -9.35 -37.9 -9.6 -37.44 -9.77 -36.9 -10.2 -36.4 -10.5','7.7 45.05 8.9 45 10 45.1 10.9 45.03 11.6 44.9 12.1 44.97 12.55 44.95','10.5 47.4 11.3 46.6 10.95 45.5 11.3 45.2 12.08 45.13 12.33 45.16','12.7 47.4 12.3 46.5 12 45.9 12.4 45.65 12.73 45.5','-3.5 41.7 -6.5 41.2 -8.65 41.15','-46.9 -21.9 -47.4 -21.45 -48.1 -21.45 -48.6 -20.9 -49.2 -20.3'];
+const NOMES=[['Oceano Atlântico',-47,24,1,4],['Brasil',-55,-6,0,4],['África',12,16,0,4],['São Paulo',-49.1,-22.75,0,.9],['Minas Gerais',-45,-20,0,1.3],['Paraná',-51.6,-24.3,0,1],['Bahia',-41.3,-13,0,1.6],['Alagoas',-36.5,-9.5,0,.45],['Portugal',-7.9,39.6,0,.7],['Itália',11.4,43.4,0,.9],['Mar Adriático',13.1,44.85,1,.4],['Oceano Atlântico',-45.6,-24.75,1,.6]];
+const MONT=[[11.2,46.15],[11.55,46.02],[11.85,46.12],[12.2,46.2],[12.5,46.08],[10.6,46.1],[9.8,46.3],[8.2,45.95],[7.4,45.8],[10.4,44.25],[11.1,44],[12,43.4],[13.2,42.6],[-45.4,-22.35],[-46,-22.2],[-46.25,-21.95],[-44.8,-22.1],[-41.6,-12.9],[-42.1,-12.3],[-41.3,-13.6],[-43.6,-19.5],[-43.4,-18.4],[-8,40.6],[-7.6,40.3],[-7.9,41.4],[-68.5,-22],[-69.5,-30],[-70,-15],[-76,-9],[-75,3],[-5,32],[-2,33.5],[7,46.6]];
+const px=([lo,la])=>[lo*10,-(180/Math.PI)*Math.log(Math.tan(Math.PI/4+la*Math.PI/360))*10],par=s=>{const n=s.split(' ').map(Number),o=[];for(let i=0;i<n.length;i+=2)o.push([n[i],n[i+1]]);return o};
+// Costa com dobras naturais: cada trecho se divide sempre do mesmo jeito, então divisas vizinhas coincidem.
+const sorte=(a,b)=>{const v=Math.sin((a[0]+b[0])*127.1+(a[1]+b[1])*311.7)*43758.5453;return v-Math.floor(v)-.5};
+const dobra=(a,b,n)=>{if(!n)return[a];const L=a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1])?1:-1,k=sorte(a,b)*.32*L,m=[(a[0]+b[0])/2-(b[1]-a[1])*k,(a[1]+b[1])/2+(b[0]-a[0])*k];return[...dobra(a,m,n-1),...dobra(m,b,n-1)]};
+const forma=(s,fecha,n=4)=>{const o=par(s),q=[];for(let i=0;i<o.length-(fecha?0:1);i++)q.push(...dobra(o[i],o[(i+1)%o.length],n));if(!fecha)q.push(o[o.length-1]);return'M'+q.map(z=>px(z).map(v=>v.toFixed(2)).join(' ')).join('L')+(fecha?'Z':'')};
+const curva=pt=>{let d=`M${pt[0].map(v=>v.toFixed(2)).join(' ')}`;for(let i=0;i<pt.length-1;i++){const a=pt[i-1]||pt[i],b=pt[i],k=pt[i+1],z=pt[i+2]||k;d+=`C${[b[0]+(k[0]-a[0])/6,b[1]+(k[1]-a[1])/6,k[0]-(z[0]-b[0])/6,k[1]-(z[1]-b[1])/6,k[0],k[1]].map(v=>v.toFixed(2)).join(' ')}`}return d};
+const pc=k=>px([CID[k][1],CID[k][2]]);
+const rota=s=>{const ks=s.split(' ');let pt=[];ks.forEach((k,i)=>{if(MAR[k])pt.push(...MAR[k].map(px));else{const q=pc(k),a=pt[pt.length-1];if(a&&!MAR[ks[i-1]]){const dx=q[0]-a[0],dy=q[1]-a[1];pt.push([(a[0]+q[0])/2+dy*.14,(a[1]+q[1])/2-dx*.14])}pt.push(q)}});return curva(pt)};
+/* ---------- palco ---------- */
+const svg=$('palco'),calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const cam={x:-200,y:-100,w:800};let W=800,H=600,I=0,modo={t:'tudo'},ligado=0,voo=0,ativos=[],filtro=-1;
+const VIAG=PASSOS.flatMap((s,i)=>(s.v||[]).map((v,j)=>({i,d:rota(v[0]),tr:v[1],mar:/M[IPA]/.test(v[0]),id:`r${i}_${j}`})));
+const terra=TERRA.map(s=>forma(s,1)).join('');
+svg.innerHTML=`<defs><clipPath id="cp"><path d="${terra}"/></clipPath><clipPath id="cm"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+<path class="raso r2" d="${terra}"/><path class="raso" d="${terra}"/><path class="chao" d="${terra}"/>
+<g clip-path="url(#cp)">${Object.entries(UF).map(([k,s])=>`<path class="uf ${k}" d="${forma(s,1)}"/>`).join('')}</g>
+<path class="lago" d="${AG0.map(s=>forma(s,1,3)).join('')}"/>${RIOS.map(s=>`<path class="corre" d="${forma(s,0)}"/>`).join('')}
+<g id="monte">${MONT.map(q=>{const[x,y]=px(q);return`<g data-x="${x}" data-y="${y}"><path d="M-15 0L-3-17L3-10L8-15L17 0Z" fill="#c99a3f"/><path d="M-3-17L3-10L8-15L17 0H2Z" fill="#a87a2c"/><path d="M-3-17L-7-11L-3-12L1-12Z" fill="#fff"/></g>`}).join('')}</g>
+<g id="nomesM">${NOMES.map(n=>{const[x,y]=px([n[1],n[2]]);return`<g data-x="${x}" data-y="${y}" data-z="${n[4]}"><text class="${n[3]?'nm':'nt'}">${n[0]}</text></g>`}).join('')}</g>
+<g id="rotas">${VIAG.map(v=>`<path class="casca" id="c${v.id}" d="${v.d}"/><path class="via${v.tr?' tr':''}" id="${v.id}" d="${v.d}"/>`).join('')}</g>
+<g id="pontos">${Object.keys(CID).map(k=>{const[x,y]=pc(k);return`<g class="cid" data-k="${k}" data-x="${x}" data-y="${y}" role="button" tabindex="0" aria-label="${e(CID[k][0])}"></g>`}).join('')}</g>
+<g id="carro" hidden></g>`;
+const gs=[...svg.querySelectorAll('#pontos g.cid')],mont=[...svg.querySelectorAll('#monte>g')],nomesM=[...svg.querySelectorAll('#nomesM>g')],carro=$('carro');
+const quadro=()=>{const h=cam.w*H/W,k=cam.w/W;svg.setAttribute('viewBox',`${(cam.x-cam.w/2).toFixed(3)} ${(cam.y-h/2).toFixed(3)} ${cam.w.toFixed(3)} ${h.toFixed(3)}`);
+  gs.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(5)})`));mont.forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${(k*Math.min(2.4,Math.max(.7,Math.sqrt(160/cam.w)))).toFixed(5)})`));
+  nomesM.forEach(g=>{const z=g.dataset.z*100,ok=z>150?cam.w>260:cam.w<z*1.9&&cam.w>z*.12;g.style.opacity=ok?1:0;g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(5)})`)});
+  if(carro.dataset.x)carro.setAttribute('transform',`translate(${carro.dataset.x} ${carro.dataset.y}) scale(${k.toFixed(5)})`)};
+const alvo=ks=>{const q=ks.map(pc),xs=q.map(z=>z[0]),ys=q.map(z=>z[1]),R=raio(),a=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
+  const uw=Math.max(60,W-I-R*2-70),uh=Math.max(60,H-R*2-90),k=Math.max((a[1]-a[0])/uw,(a[3]-a[2])/uh,ks.length===1?.03:.016);return{x:(a[0]+a[1])/2+k*I/2,y:(a[2]+a[3])/2-k*(R*.95),w:k*W}};
+const raio=()=>W<520?34:modo.t==='passo'||modo.t==='cidade'?54:38;
+const largT=s=>s.length*7.6+16;
+// Cada cidade acesa vira um medalhão com o desenho; os que se encostam se afastam.
+const cidades=(ks,mira)=>{ativos=ks;const R=raio(),k=mira.w/W,h=mira.w*H/W,x0=mira.x-mira.w/2,y0=mira.y-h/2,cx=ks.map(q=>{const[x,y]=pc(q),X=(x-x0)/k,Y=(y-y0)/k,w=Math.max(R*2,largT(CID[q][0]))+6;return{q,X,Y,x:X,y:Y-R-16,w,h:R*2+24}});
+  for(let n=0;n<160;n++)for(let i=0;i<cx.length;i++){const a=cx[i];for(let j=i+1;j<cx.length;j++){const b=cx[j],dx=b.x-a.x,dy=b.y-a.y,ox=(a.w+b.w)/2-Math.abs(dx),oy=a.h-Math.abs(dy);if(ox>0&&oy>0){if(ox<oy){const m=ox/2*(dx<0?-1:1);a.x-=m;b.x+=m}else{const m=oy/2*(dy<0?-1:1);a.y-=m;b.y+=m}}}a.x=Math.min(W-I-a.w/2-2,Math.max(a.w/2+2,a.x));a.y=Math.min(H-R-24,Math.max(R+6,a.y))}
+  const ocup=cx.map(a=>[a.x-a.w/2,a.y-R,a.x+a.w/2,a.y+R+22]);
+  gs.forEach(g=>{const q=g.dataset.k,a=cx.find(z=>z.q===q),n=CID[q][0];g.classList.toggle('on',!!a);
+    if(a){const dx=a.x-a.X,dy=a.y-a.Y,w=largT(n);g.innerHTML=`<path d="M0 0L${dx} ${dy}" class="haste"/><circle r="6" class="alfin"/><g transform="translate(${dx} ${dy})"><circle r="${R+4}" cy="3" class="somb"/><circle r="${R+4}" fill="#fff"/><g transform="translate(${-R} ${-R}) scale(${R/60})"><g clip-path="url(#cm)">${D[CID[q][6]]()}</g></g><rect x="${-w/2}" y="${R-6}" width="${w}" height="23" rx="11.5" class="placa"/><text y="${R+10}" class="nc">${e(n)}</text></g>`}
+    else{const[x,y]=pc(q),X=(x-x0)/k,Y=(y-y0)/k,w=largT(n)*.9,cabe=mira.w<140&&X>w/2&&X<W-I-w/2&&Y>10&&Y<H-26,cx2=[X-w/2,Y-8,X+w/2,Y+26],livre=cabe&&!ocup.some(o=>o[0]<cx2[2]&&o[2]>cx2[0]&&o[1]<cx2[3]&&o[3]>cx2[1]);if(livre)ocup.push(cx2);g.innerHTML=`<circle r="14" fill="transparent"/><circle r="5" class="alfin"/>${livre?`<text y="20" class="np">${e(n)}</text>`:''}`}});
+  const pt=$('pontos');ks.forEach(q=>pt.append(gs.find(g=>g.dataset.k===q)))};
+const suave=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const voar=(m,fim)=>{const n=++voo,a={...cam},t0=performance.now(),lw=Math.log(m.w/a.w),dist=Math.hypot(m.x-a.x,m.y-a.y),alto=Math.max(0,Math.min(1.3,Math.log(1+dist/Math.max(a.w,m.w)))),dur=calmo.matches?0:Math.min(1900,650+350*Math.abs(lw)+500*alto);
+  const passo=t=>{if(n!==voo)return;const u=dur?Math.min(1,(t-t0)/dur):1,s=suave(u);cam.w=a.w*Math.exp(lw*s+alto*.9*Math.sin(Math.PI*s));cam.x=a.x+(m.x-a.x)*s;cam.y=a.y+(m.y-a.y)*s;quadro();if(u<1)requestAnimationFrame(passo);else fim&&fim()};requestAnimationFrame(passo)};
+const veste=mar=>mar?navio(0,6,.95):`<circle r="9" fill="#fff"/><circle r="6" fill="#c9252d"/>`;
+const pinta=(n,anima)=>{VIAG.forEach(v=>{const a=$(v.id),b=$('c'+v.id),est=n<0?'todas':v.i<n?'foi':v.i===n?'agora':'nao',ok=filtro<0||PASSOS[v.i].f===filtro;[a,b].forEach(z=>{z.dataset.e=ok?est:'nao';z.style.strokeDasharray='';z.style.strokeDashoffset=''})});carro.setAttribute('hidden','');if(!anima)return;
+  const vs=VIAG.filter(v=>v.i===n);if(!vs.length)return;const meu=voo,fio=vs.map(v=>({v,a:$(v.id),b:$('c'+v.id),L:$(v.id).getTotalLength()}));fio.forEach(z=>[z.a,z.b].forEach(q=>q.dataset.e='nao'));
+  return()=>{if(meu!==voo&&voo!==meu+1)return;const eu=voo,t0=performance.now(),dur=fio.some(z=>z.v.mar)?4200:1700,prin=fio.reduce((x,y)=>y.L>x.L?y:x);carro.innerHTML=veste(prin.v.mar);
+    const anda=t=>{if(eu!==voo)return;const u=Math.min(1,(t-t0)/dur),s=u<.5?2*u*u:1-(-2*u+2)**2/2;fio.forEach(z=>{const px1=z.L*W/cam.w;[z.a,z.b].forEach(q=>{q.dataset.e='agora';q.style.strokeDasharray=`${px1*s} ${px1*2}`})});const P=prin.a.getPointAtLength(prin.L*s);carro.dataset.x=P.x;carro.dataset.y=P.y;carro.removeAttribute('hidden');quadro();if(u<1)requestAnimationFrame(anda);else{fio.forEach(z=>[z.a,z.b].forEach(q=>q.style.strokeDasharray=''));carro.setAttribute('hidden','')}};requestAnimationFrame(anda)}};
+/* ---------- texto ao lado ---------- */
+const chama=id=>`<button type="button" class="chama" data-v="${e(id)}">${e(NOME[id].replace(/ \(.*?\)/g,''))}</button>`;
+const lista=PASSOS.map((s,i)=>i),visiveis=()=>lista.filter(i=>filtro<0||PASSOS[i].f===filtro);
+const conta=k=>{const o={n:[],c:[],m:[]},x=CID[k][3];if(x)Object.entries(F).forEach(([id,f])=>{if(NOME[id])for(const z of'ncm')if(f[z]&&x.test(f[z][1]||''))o[z].push(id)});return o};
+const TIT={n:'Nasceram aqui',c:'Casaram aqui',m:'Morreram aqui'};
+const texto=()=>{const k=$('conta');
+  if(modo.t==='passo'){const s=PASSOS[modo.i];k.innerHTML=`<p class="anoG">${e(s.a)}</p><h3>${e(s.t)}</h3><p>${e(s.x)}</p><p class="famN">${e(FAM[s.f])}</p><div class="gente">${s.q.split(' ').map(chama).join('')}</div>`}
+  else if(modo.t==='cidade'){const C=CID[modo.k],o=conta(modo.k),ps=lista.filter(i=>PASSOS[i].c.split(' ').includes(modo.k));k.innerHTML=`<svg class="postal" viewBox="0 14 120 92" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${D[CID[modo.k][6]]()}</svg><h3>${e(C[0])}</h3><p class="famN">${e(C[4])}</p><p>${e(C[5])}</p>${['n','c','m'].filter(z=>o[z].length).map(z=>`<h4>${TIT[z]}</h4><div class="gente">${o[z].map(chama).join('')}</div>`).join('')}<h4>O que aconteceu aqui</h4><div class="gente">${ps.map(i=>`<button type="button" class="chama" data-passo="${i}">${e(PASSOS[i].a)}: ${e(PASSOS[i].t)}</button>`).join('')}</div>`}
+  else k.innerHTML=`<h3>${e(window.MAPA.abertura[0])}</h3><p>${e(window.MAPA.abertura[1])}</p><p>Aperte <b>Ver a viagem</b> para o tempo andar, ou toque em uma cidade.</p><div class="gente regs">${window.MAPA.regioes.map(r=>`<button type="button" class="chama" data-reg="${e(r[0])}">${e(r[1])}</button>`).join('')}</div>`;
+  k.scrollTop=0;document.querySelectorAll('#anos button').forEach(b=>{const on=modo.t==='passo'&&+b.dataset.passo===modo.i;b.setAttribute('aria-pressed',on);if(on){const c=$('anos');c.scrollTo({left:b.offsetLeft-c.clientWidth/2+b.clientWidth/2,behavior:calmo.matches?'auto':'smooth'})}});
+  $('voltaT').hidden=modo.t==='tudo';document.querySelectorAll('#galeria button').forEach(b=>b.setAttribute('aria-pressed',modo.t==='cidade'&&b.dataset.c===modo.k))};
+const REG=Object.fromEntries([['tudo',window.MAPA.tudo],...window.MAPA.regioes.map(r=>[r[0],r[2]])]);
+const mostra=(anima=true)=>{let ks,m,dep;if(modo.t==='passo')ks=PASSOS[modo.i].c.split(' ');else if(modo.t==='cidade')ks=[modo.k];else ks=REG[modo.r||'tudo'].split(' ').filter(k=>filtro<0||PASSOS.some(s=>s.f===filtro&&s.c.split(' ').includes(k)));
+  if(!ks.length)ks=[window.MAPA.semNada];m=alvo(ks);cidades(ks,m);dep=pinta(modo.t==='passo'?modo.i:-1,anima);texto();if(anima)voar(m,dep);else{voo++;Object.assign(cam,m);quadro()}};
+const vai=m=>{modo=m;mostra()};
+/* ---------- tocar o tempo ---------- */
+let relogio=0;const para=()=>{ligado=0;clearTimeout(relogio);$('toca').textContent=modo.t==='passo'?'Continuar':'Ver a viagem'};
+const segue=()=>{const v=visiveis(),j=modo.t==='passo'?v.indexOf(modo.i)+1:0;if(j>=v.length){vai({t:'tudo'});para();return}vai({t:'passo',i:v[j]});const s=PASSOS[v[j]];relogio=setTimeout(()=>ligado&&segue(),(s.v?(/M[IPA]/.test(s.v[0][0])?8600:6200):5200))};
+const toca=()=>{if(ligado)return para();ligado=1;$('toca').textContent='Pausar';segue()};
+const pula=d=>{para();const v=visiveis(),j=modo.t==='passo'?v.indexOf(modo.i)+d:d>0?0:v.length-1;if(j<0||j>=v.length)vai({t:'tudo'});else vai({t:'passo',i:v[j]});para()};
+const anos=()=>{$('anos').innerHTML=visiveis().map(i=>`<button type="button" data-passo="${i}" title="${e(PASSOS[i].t)}">${e(PASSOS[i].a)}</button>`).join('')};
+$('segueF').innerHTML='<option value="-1">Todas as famílias</option>'+FAM.map((f,i)=>`<option value="${i}">${e(f)}</option>`).join('');
+$('galeria').innerHTML=Object.entries(CID).map(([k,C])=>`<button type="button" data-c="${k}"><svg viewBox="0 10 120 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${D[C[6]]()}</svg><b>${e(C[0])}</b><small>${e(C[4])}</small></button>`).join('');
+$('segueF').addEventListener('change',v=>{filtro=+v.target.value;para();anos();vai({t:'tudo'});para()});
+$('toca').addEventListener('click',toca);$('antes').addEventListener('click',()=>pula(-1));$('depois').addEventListener('click',()=>pula(1));$('voltaT').addEventListener('click',()=>{vai({t:'tudo'});para()});
+const cid=k=>{vai({t:'cidade',k});para()};
+$('viagem').addEventListener('click',v=>{const b=v.target.closest('[data-passo],[data-c],[data-k],[data-reg]');if(!b)return;const d=b.dataset;if(d.passo){vai({t:'passo',i:+d.passo});para()}else if(d.reg){vai({t:'tudo',r:d.reg});para()}else{cid(d.c||d.k);if(d.c)svg.scrollIntoView({block:'nearest'})}});
+svg.addEventListener('keydown',v=>{const g=v.target.closest('[data-k]');if(g&&(v.key==='Enter'||v.key===' ')){v.preventDefault();cid(g.dataset.k)}});
+anos();const mede=()=>{W=svg.clientWidth||800;H=svg.clientHeight||600;const l=document.querySelector('#quadroM .lado');I=getComputedStyle(l).position==='absolute'?svg.getBoundingClientRect().right-l.getBoundingClientRect().left:0;mostra(false)};mede();const olhoM=new ResizeObserver(()=>{if(svg.clientWidth&&(svg.clientWidth!==W||svg.clientHeight!==H))mede()});olhoM.observe(svg);
+}</script>
+<script>{
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const PAPEIS=window.PAPEIS,FAM=window.MAPA.familias,nome={};
+window.DADOS.niveis.forEach(r=>r.casais.forEach(c=>[c.a,c.b].forEach(q=>{if(q)nome[q[2]]=q[0]})));
+let filtro=-1,tudo=false,atual=0;const vale=()=>PAPEIS.filter(p=>filtro<0||p.g===filtro);
+const pinta=()=>{const v=vale(),n=tudo||filtro>=0?v.length:12;
+  $('parede').innerHTML=v.slice(0,n).map(p=>{const z=Math.max(.72,Math.min(1.6,p.w/p.h)),k=PAPEIS.indexOf(p);return`<button type="button" class="papel" data-k="${k}" style="--z:${z.toFixed(2)};--r:${[-1.4,.9,-.5,1.6,-1,.4,1.2][k%7]}deg"><span class="rec"><img src="fotos/${p.f}.webp" alt="" loading="lazy" decoding="async"></span><b>${p.a}</b><span class="leg">${e(p.t)}. ${e(p.n)}</span></button>`}).join('')+'<i></i>';
+  $('muralM').hidden=n>=v.length;$('muralM').textContent=`Ver todos os ${v.length} papéis`};
+const abre=k=>{atual=k;const p=PAPEIS[k],v=vale(),i=v.indexOf(p),ant=v[i-1],prox=v[i+1];
+  $('lupaI').innerHTML=`<button type="button" id="lupaZ" style="--p:${(p.w/p.h).toFixed(3)}" aria-label="Aproximar ou afastar a imagem"><img src="fotos/${p.f}.webp" width="${p.w}" height="${p.h}" alt="${e(p.t+': '+p.n+', '+p.a)}"></button>`;$('lupaI').classList.remove('perto');$('lupaI').scrollTo(0,0);
+  $('lupaT').innerHTML=`<p class="anoG">${p.a}</p><h3 id="lupaN">${e(p.n)}</h3><p class="famN">${e(p.t)}, ${e(p.l)}</p><p>${e(p.x)}</p><div class="gente">${p.q.split(' ').filter(x=>nome[x]).map(x=>`<button type="button" class="chama" data-v="${e(x)}">${e(nome[x])}</button>`).join('')}</div><p class="deOnde">${p.link?`<a href="${e(p.link)}" target="_blank" rel="noopener noreferrer">Ver o original</a> `:''}${e(p.o)}</p><div class="passa"><button type="button" ${ant?`data-k="${PAPEIS.indexOf(ant)}"`:'disabled'}>← Anterior</button><button type="button" ${prox?`data-k="${PAPEIS.indexOf(prox)}"`:'disabled'}>Próximo →</button></div>`;$('lupaT').scrollTop=0;
+  if(!$('lupa').open)$('lupa').showModal()};
+$('muralF').innerHTML='<option value="-1">Todas as famílias</option>'+FAM.map((f,i)=>[f,i]).filter(([,i])=>PAPEIS.some(p=>p.g===i)).map(([f,i])=>`<option value="${i}">${e(f)}</option>`).join('');
+$('muralF').addEventListener('change',v=>{filtro=+v.target.value;pinta()});
+$('muralM').addEventListener('click',()=>{tudo=true;pinta();$('parede').children[12]?.focus({preventScroll:true})});
+$('mural').addEventListener('click',v=>{const b=v.target.closest('[data-k]');if(b){const dentro=$('lupa').contains(b);abre(+b.dataset.k);if(dentro)$('lupaX').focus({preventScroll:true});return}
+  if(v.target.closest('#lupaZ')){const c=$('lupaI'),q=c.getBoundingClientRect(),m=c.querySelector('img').getBoundingClientRect(),fx=(v.clientX-m.left)/m.width||0,fy=(v.clientY-m.top)/m.height||0;if(c.classList.toggle('perto')&&v.detail){const n=c.querySelector('img').getBoundingClientRect();c.scrollTo(fx*n.width-q.width/2,fy*n.height-q.height/2)}return}
+  if(v.target.closest('#lupaX')||v.target===$('lupa')||v.target.closest('.chama'))$('lupa').close()});
+$('lupa').addEventListener('close',()=>{document.querySelector(`#parede [data-k="${atual}"]`)?.focus({preventScroll:true})});
+$('lupa').addEventListener('keydown',v=>{if($('lupaI').classList.contains('perto'))return;const d={ArrowLeft:-1,ArrowRight:1}[v.key];if(!d)return;const l=vale(),p=l[l.indexOf(PAPEIS[atual])+d];if(p)abre(PAPEIS.indexOf(p))});
+pinta();
+}</script></body></html>
